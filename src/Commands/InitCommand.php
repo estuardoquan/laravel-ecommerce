@@ -12,13 +12,19 @@ class InitCommand extends Command
                             {--uuid : Copy the models to app/Models with HasUuids and use UUID keys in the published migrations}
                             {--composer=global : Absolute path to the Composer binary which should be used to install packages}';
 
-    protected $description = 'Install spatie/laravel-permission and publish the ecommerce and permission config and migrations';
+    protected $description = 'Install spatie/laravel-permission and laravel-json-api/laravel, and publish the ecommerce, permission and JSON:API files';
 
     public function handle(): int
     {
-        if (! $this->hasComposerPackage('spatie/laravel-permission')
-            && ! $this->requireComposerPackages(['spatie/laravel-permission:^8.5'])) {
-            $this->components->error('spatie/laravel-permission could not be installed.');
+        $packages = array_filter([
+            'spatie/laravel-permission' => '^8.5',
+            'laravel-json-api/laravel' => '^5.3',
+        ], fn($version, $package) => ! $this->hasComposerPackage($package), ARRAY_FILTER_USE_BOTH);
+
+        $packages = array_map(fn($package, $version) => "{$package}:{$version}", array_keys($packages), $packages);
+
+        if (! empty($packages) && ! $this->requireComposerPackages($packages)) {
+            $this->components->error(implode(', ', $packages) . ' could not be installed.');
 
             return self::FAILURE;
         }
@@ -31,6 +37,8 @@ class InitCommand extends Command
                 return self::FAILURE;
             }
         }
+
+        $this->installJsonApi();
 
         if ($this->option('uuid')) {
             if (! $this->configureUuid()) {
@@ -96,7 +104,62 @@ class InitCommand extends Command
 
         $this->replaceInFile('\EQ\LaravelEcommerce\Models\\', '\App\Models\\', config_path('ecommerce.php'));
 
+        foreach ($this->filesIn(app_path('JsonApi')) as $file) {
+            $this->replaceInFile("ID::make('id'),", "ID::make('id')->uuid(),", $file);
+            $this->replaceInFile('use EQ\LaravelEcommerce\Models;', 'use App\Models;', $file);
+            $this->replaceInFile('EQ\LaravelEcommerce\Models\\', 'App\Models\\', $file);
+        }
+
         return true;
+    }
+
+    protected function installJsonApi(): void
+    {
+        $stubs = realpath(__DIR__ . '/../../stubs/jsonapi');
+
+        foreach ($this->filesIn($stubs) as $source) {
+            $relative = substr($source, strlen($stubs) + 1);
+            $target = base_path($relative);
+
+            if (file_exists($target)) {
+                $this->components->warn("{$relative} already exists; skipped.");
+
+                continue;
+            }
+
+            (new Filesystem)->ensureDirectoryExists(dirname($target));
+
+            copy($source, $target);
+        }
+
+        if (! file_exists(base_path('routes/api.php'))) {
+            $this->components->warn('routes/api.php not found; routes/jsonapi.php is not required.');
+
+            return;
+        }
+
+        $api = file_get_contents(base_path('routes/api.php'));
+
+        if (! str_contains($api, "require __DIR__.'/jsonapi.php';")) {
+            file_put_contents(base_path('routes/api.php'), rtrim($api) . PHP_EOL . PHP_EOL . "require __DIR__.'/jsonapi.php';" . PHP_EOL);
+        }
+    }
+
+    protected function filesIn(string $directory): array
+    {
+        if (! is_dir($directory)) {
+            return [];
+        }
+
+        $files = [];
+
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS)) as $file) {
+            $files[] = $file->getPathname();
+        }
+
+        sort($files);
+
+        return $files;
     }
 
     protected function configurePermissionModels(string $namespace): void
