@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\ProductVariants;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopProductVariant;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\ProductVariant;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
@@ -23,7 +23,7 @@ class ProductVariantSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopProductVariant::class;
+    public static string $model = ProductVariant::class;
 
     /**
      * Get the resource fields.

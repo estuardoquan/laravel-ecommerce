@@ -1,15 +1,15 @@
 <?php
 
-namespace EQ\LaravelEcommerce\JsonApi\Proxies;
+namespace EQ\LaravelEcommerce\JsonApi\Proxies\Shop;
 
 use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
-class ShopDepartment extends Proxy
+class Department extends Proxy
 {
 
     /**
-     * ShopDepartment constructor.
+     * Department constructor.
      *
      * @param Model|null $department
      */

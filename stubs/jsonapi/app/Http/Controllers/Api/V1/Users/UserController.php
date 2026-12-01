@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Users;
 
 use App\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopAccount;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Account;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use LaravelJsonApi\Core\Responses\DataResponse;
@@ -26,7 +26,7 @@ class UserController extends Controller
 
     public function whoami()
     {
-        $account = ShopAccount::wrap(Auth::user());
+        $account = Account::wrap(Auth::user());
 
         $authorize = Gate::inspect('viewAny', $account);
         if (!$authorize->allowed()) abort(403);

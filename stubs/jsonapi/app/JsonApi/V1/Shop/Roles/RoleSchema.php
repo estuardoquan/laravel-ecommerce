@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Roles;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopRole;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Role;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
@@ -19,7 +19,7 @@ class RoleSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopRole::class;
+    public static string $model = Role::class;
 
     /**
      * Get the resource fields.

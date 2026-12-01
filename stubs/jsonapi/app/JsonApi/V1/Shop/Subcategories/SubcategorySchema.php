@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Subcategories;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopSubcategory;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Subcategory;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
@@ -23,7 +23,7 @@ class SubcategorySchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopSubcategory::class;
+    public static string $model = Subcategory::class;
 
     /**
      * Get the resource fields.

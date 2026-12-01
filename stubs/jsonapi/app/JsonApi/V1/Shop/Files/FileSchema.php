@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Files;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopFile;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\File;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
@@ -19,7 +19,7 @@ class FileSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopFile::class;
+    public static string $model = File::class;
 
     /**
      * Get the resource fields.

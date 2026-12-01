@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Plus;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopPlu;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Plu;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
@@ -23,7 +23,7 @@ class PluSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopPlu::class;
+    public static string $model = Plu::class;
 
     /**
      * Get the resource fields.

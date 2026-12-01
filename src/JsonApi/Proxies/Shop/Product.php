@@ -1,15 +1,15 @@
 <?php
 
-namespace EQ\LaravelEcommerce\JsonApi\Proxies;
+namespace EQ\LaravelEcommerce\JsonApi\Proxies\Shop;
 
 use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
-class ShopProduct extends Proxy
+class Product extends Proxy
 {
 
     /**
-     * ShopProduct constructor.
+     * Product constructor.
      *
      * @param Model|null $product
      */

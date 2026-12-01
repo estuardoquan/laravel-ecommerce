@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use LaravelJsonApi\Core\Resources\JsonApiResource;
 
 /**
- * @property \EQ\LaravelEcommerce\JsonApi\Proxies\ShopProduct $resource
+ * @property \EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Product $resource
  */
 class ProductResource extends JsonApiResource
 {
@@ -43,23 +43,23 @@ class ProductResource extends JsonApiResource
     {
         return [
             $this->relation('category')->withData(
-                static function (Proxies\ShopProduct $p) {
-                    return Proxies\ShopCategory::wrap($p->category);
+                static function (Proxies\Shop\Product $p) {
+                    return Proxies\Shop\Category::wrap($p->category);
                 }
             ),
             $this->relation('plus')->withData(
-                static function (Proxies\ShopProduct $p) {
-                    return Proxies\ShopPlu::wrap($p->plus);
+                static function (Proxies\Shop\Product $p) {
+                    return Proxies\Shop\Plu::wrap($p->plus);
                 }
             ),
             $this->relation('variants', 'productVariants')->withData(
-                static function (Proxies\ShopProduct $p) {
-                    return Proxies\ShopProductVariant::wrap($p->productVariants);
+                static function (Proxies\Shop\Product $p) {
+                    return Proxies\Shop\ProductVariant::wrap($p->productVariants);
                 }
             ),
             $this->relation('files')->withData(
-                static function (Proxies\ShopProduct $p) {
-                    return Proxies\ShopFile::wrap($p->files);
+                static function (Proxies\Shop\Product $p) {
+                    return Proxies\Shop\File::wrap($p->files);
                 }
             )
         ];

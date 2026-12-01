@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Providers;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopProvider;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Provider;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
@@ -21,7 +21,7 @@ class ProviderSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopProvider::class;
+    public static string $model = Provider::class;
 
     /**
      * Get the resource fields.

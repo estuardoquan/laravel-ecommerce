@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Categories;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopCategory;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Category;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
@@ -23,7 +23,7 @@ class CategorySchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopCategory::class;
+    public static string $model = Category::class;
 
     /**
      * Get the resource fields.

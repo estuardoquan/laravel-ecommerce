@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Departments;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopDepartment;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Department;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
@@ -22,7 +22,7 @@ class DepartmentSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopDepartment::class;
+    public static string $model = Department::class;
 
     /**
      * The maximum depth of include paths.

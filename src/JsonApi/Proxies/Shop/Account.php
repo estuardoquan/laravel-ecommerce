@@ -1,15 +1,15 @@
 <?php
 
-namespace EQ\LaravelEcommerce\JsonApi\Proxies;
+namespace EQ\LaravelEcommerce\JsonApi\Proxies\Shop;
 
 use App\Models\User;
 use LaravelJsonApi\Eloquent\Proxy;
 
-class ShopAccount extends Proxy
+class Account extends Proxy
 {
 
     /**
-     * ShopAccount constructor.
+     * Account constructor.
      *
      * @param User|null $user
      */

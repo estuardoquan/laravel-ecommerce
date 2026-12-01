@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Products;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopProduct;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Product;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
@@ -26,7 +26,7 @@ class ProductSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopProduct::class;
+    public static string $model = Product::class;
 
     protected int $maxDepth = 3;
 

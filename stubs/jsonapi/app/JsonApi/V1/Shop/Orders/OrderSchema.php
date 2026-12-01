@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Orders;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\ShopOrder;
+use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Order;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
@@ -20,7 +20,7 @@ class OrderSchema extends Schema
      *
      * @var string
      */
-    public static string $model = ShopOrder::class;
+    public static string $model = Order::class;
 
     /**
      * Get the resource fields.
