@@ -13,6 +13,7 @@ use LaravelJsonApi\Core\Exceptions\JsonApiException;
 use LaravelJsonApi\Encoder\Neomerx\ServiceProvider as JsonApiEncoderServiceProvider;
 use LaravelJsonApi\Exceptions\ExceptionParser;
 use LaravelJsonApi\Laravel\ServiceProvider as JsonApiServiceProvider;
+use LaravelJsonApi\Spec\ServiceProvider as JsonApiSpecServiceProvider;
 use LaravelJsonApi\Testing\MakesJsonApiRequests;
 use LaravelJsonApi\Validation\ServiceProvider as JsonApiValidationServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -55,6 +56,7 @@ abstract class TestCase extends Orchestra
             PassportServiceProvider::class,
             PermissionServiceProvider::class,
             JsonApiEncoderServiceProvider::class,
+            JsonApiSpecServiceProvider::class,
             JsonApiValidationServiceProvider::class,
             JsonApiServiceProvider::class,
             EcommerceServiceProvider::class,
