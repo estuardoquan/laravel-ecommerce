@@ -57,7 +57,7 @@ class OrderDetail extends Model
     // public function user()
     // {
     //     return $this->hasOneThrough(
-    //         User::class,
+    //         config('auth.providers.users.model'),
     //         config('ecommerce.models.order'),
     //         'id',
     //         'id',
