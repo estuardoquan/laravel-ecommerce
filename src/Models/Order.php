@@ -49,7 +49,7 @@ class Order extends Model
     public function user()
     {
         return $this->belongsTo(
-            User::class,
+            config('auth.providers.users.model'),
             'user_id',
             'id',
         );
