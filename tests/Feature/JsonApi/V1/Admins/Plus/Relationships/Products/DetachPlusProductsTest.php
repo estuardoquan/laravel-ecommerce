@@ -34,7 +34,7 @@ class DetachPlusProductsTest extends TestCase
         $this->data =  [
             [
                 'type' => $type = 'products',
-                'id' => $this->model->id,
+                'id' => (string) $this->model->getRouteKey(),
             ]
         ];
 

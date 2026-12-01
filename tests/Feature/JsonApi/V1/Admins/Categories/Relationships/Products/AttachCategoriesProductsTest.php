@@ -31,7 +31,7 @@ class AttachCategoriesProductsTest extends TestCase
         $this->data = $this->products->map(function (Product $p) {
             return [
                 'type' => 'products',
-                'id' => $p->id,
+                'id' => (string) $p->getRouteKey(),
             ];
         })->toArray();
 

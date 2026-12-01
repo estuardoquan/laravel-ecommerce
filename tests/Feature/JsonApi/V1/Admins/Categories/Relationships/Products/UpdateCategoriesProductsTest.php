@@ -41,7 +41,7 @@ class UpdateCategoriesProductsTest extends TestCase
         $this->data =  [
             [
                 'type' => 'products',
-                'id' => $this->products->last()->id,
+                'id' => (string) $this->products->last()->getRouteKey(),
             ]
         ];
 

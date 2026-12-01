@@ -33,7 +33,7 @@ class DetachProductVariantPlusTest extends TestCase
         $this->data = [
             [
                 'type' => 'plus',
-                'id' => $this->plu->id
+                'id' => (string) $this->plu->getRouteKey()
             ]
         ];
 

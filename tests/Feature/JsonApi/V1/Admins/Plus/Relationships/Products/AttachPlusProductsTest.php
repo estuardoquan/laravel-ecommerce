@@ -35,7 +35,7 @@ class AttachPlusProductsTest extends TestCase
         $this->data =  [
             [
                 'type' => $type = 'products',
-                'id' => $this->models->last()->id,
+                'id' => (string) $this->models->last()->getRouteKey(),
             ]
         ];
 

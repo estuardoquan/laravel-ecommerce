@@ -35,7 +35,7 @@ class DetachDepartmentCategoriesTest extends TestCase
         $this->data = $this->categories->map(function (Category $p) {
             return [
                 'type' => 'categories',
-                'id' => $p->id,
+                'id' => (string) $p->getRouteKey(),
             ];
         })->toArray();
 

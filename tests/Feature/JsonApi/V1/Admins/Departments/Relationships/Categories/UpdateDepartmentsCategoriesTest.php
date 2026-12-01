@@ -38,7 +38,7 @@ class UpdateDepartmentsCategoriesTest extends TestCase
         $this->data =  [
             [
                 'type' => 'categories',
-                'id' => $this->categories->last()->id,
+                'id' => (string) $this->categories->last()->getRouteKey(),
             ]
         ];
 
