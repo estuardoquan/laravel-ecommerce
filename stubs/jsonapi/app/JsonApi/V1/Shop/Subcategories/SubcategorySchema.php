@@ -44,7 +44,7 @@ class SubcategorySchema extends Schema
             DateTime::make('created_at')->sortable()->readOnly(),
             DateTime::make('updated_at')->sortable()->readOnly(),
 
-            BelongsTo::make('category', 'categories')->type('categories')->readOnly(),
+            BelongsTo::make('category', 'category')->type('categories')->readOnly(),
             HasMany::make('products')->type('products')->readOnly(),
         ];
     }

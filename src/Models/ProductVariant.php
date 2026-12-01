@@ -41,7 +41,7 @@ class ProductVariant extends Model implements ProductVariantContract
     public function product(): BelongsTo
     {
         return $this->belongsTo(
-            Product::class,
+            config('ecommerce.models.product'),
             'product_id',
             'id',
         );

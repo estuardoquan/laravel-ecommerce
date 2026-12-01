@@ -39,7 +39,7 @@ class OrderDetail extends Model
     public function order()
     {
         return $this->belongsTo(
-            Order::class,
+            config('ecommerce.models.order'),
             'order_id',
             'id',
         );
@@ -48,7 +48,7 @@ class OrderDetail extends Model
     public function product()
     {
         return $this->belongsTo(
-            Product::class,
+            config('ecommerce.models.product'),
             'product_id',
             'id'
         );
@@ -58,7 +58,7 @@ class OrderDetail extends Model
     // {
     //     return $this->hasOneThrough(
     //         User::class,
-    //         Order::class,
+    //         config('ecommerce.models.order'),
     //         'id',
     //         'id',
     //         'order_id',

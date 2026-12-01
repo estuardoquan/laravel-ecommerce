@@ -40,7 +40,7 @@ class Subcategory extends Model
     public function products()
     {
         return $this->hasMany(
-            Product::class,
+            config('ecommerce.models.product'),
             'subcategory_id',
             'id'
         );
@@ -49,7 +49,7 @@ class Subcategory extends Model
     public function category()
     {
         return $this->belongsTo(
-            Category::class,
+            config('ecommerce.models.category'),
             'category_id',
             'id'
         );

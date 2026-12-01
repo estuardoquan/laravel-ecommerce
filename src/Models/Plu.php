@@ -45,7 +45,7 @@ class Plu extends Model implements PluContract
     public function orderDetails()
     {
         return $this->morphedByMany(
-            OrderDetail::class,
+            config('ecommerce.models.order_detail'),
             'model',
             'model_has_plus',
             'plu_id',
@@ -56,7 +56,7 @@ class Plu extends Model implements PluContract
     public function products(): MorphToMany
     {
         return $this->morphedByMany(
-            Product::class,
+            config('ecommerce.models.product'),
             'model',
             'model_has_plus',
             'plu_id',
@@ -67,7 +67,7 @@ class Plu extends Model implements PluContract
     public function productVariants(): MorphToMany
     {
         return $this->morphedByMany(
-            ProductVariant::class,
+            config('ecommerce.models.product_variant'),
             'model',
             'model_has_plus',
             'plu_id',

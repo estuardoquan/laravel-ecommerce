@@ -40,7 +40,7 @@ class Provider extends Model
     public function products()
     {
         return $this->hasMany(
-            Product::class,
+            config('ecommerce.models.product'),
             'provider_id',
             'id'
         );

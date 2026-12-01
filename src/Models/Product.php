@@ -50,7 +50,7 @@ class Product extends Model implements ProductContract
     public function category()
     {
         return $this->belongsTo(
-            Category::class,
+            config('ecommerce.models.category'),
             'category_id',
             'id'
         );
@@ -59,7 +59,7 @@ class Product extends Model implements ProductContract
     public function subcategory()
     {
         return $this->belongsTo(
-            Subcategory::class,
+            config('ecommerce.models.subcategory'),
             'subcategory_id',
             'id'
         );
@@ -68,7 +68,7 @@ class Product extends Model implements ProductContract
     public function provider()
     {
         return $this->belongsTo(
-            Provider::class,
+            config('ecommerce.models.provider'),
             'provider_id',
             'id'
         );
@@ -77,7 +77,7 @@ class Product extends Model implements ProductContract
     public function productVariants(): HasMany
     {
         return $this->hasMany(
-            ProductVariant::class,
+            config('ecommerce.models.product_variant'),
             'product_id',
             'id'
         );

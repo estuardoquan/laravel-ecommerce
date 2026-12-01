@@ -67,7 +67,7 @@ index a6e655c..1e45567 100644
              'category_id',
              'id',
 diff --git a/src/Models/Order.php b/src/Models/Order.php
-index 7a23273..e2f82f4 100644
+index 673017b..569a9a9 100644
 --- a/src/Models/Order.php
 +++ b/src/Models/Order.php
 @@ -58,7 +58,7 @@ class Order extends Model
@@ -111,18 +111,18 @@ index 13b3d1f..84a4858 100644
      //         'id',
      //         'order_id',
 diff --git a/src/Models/Plu.php b/src/Models/Plu.php
-index e00e52d..7dffa97 100644
+index b553456..23cd1fb 100644
 --- a/src/Models/Plu.php
 +++ b/src/Models/Plu.php
 @@ -45,7 +45,7 @@ class Plu extends Model implements PluContract
-     // public function orderDetails()
-     // {
-     //     return $this->morphedByMany(
--    //         OrderDetail::class,
-+    //         config('ecommerce.models.order_detail'),
-     //         'model',
-     //         'model_has_plus',
-     //         'plu_id',
+     public function orderDetails()
+     {
+         return $this->morphedByMany(
+-            OrderDetail::class,
++            config('ecommerce.models.order_detail'),
+             'model',
+             'model_has_plus',
+             'plu_id',
 @@ -56,7 +56,7 @@ class Plu extends Model implements PluContract
      public function products(): MorphToMany
      {
@@ -142,36 +142,36 @@ index e00e52d..7dffa97 100644
              'model_has_plus',
              'plu_id',
 diff --git a/src/Models/Product.php b/src/Models/Product.php
-index 4d2a1cf..b5beb59 100644
+index d272c79..ced13da 100644
 --- a/src/Models/Product.php
 +++ b/src/Models/Product.php
 @@ -50,7 +50,7 @@ class Product extends Model implements ProductContract
-     // public function category()
-     // {
-     //     return $this->belongsTo(
--    //         Category::class,
-+    //         config('ecommerce.models.category'),
-     //         'category_id',
-     //         'id'
-     //     );
+     public function category()
+     {
+         return $this->belongsTo(
+-            Category::class,
++            config('ecommerce.models.category'),
+             'category_id',
+             'id'
+         );
 @@ -59,7 +59,7 @@ class Product extends Model implements ProductContract
-     // public function subcategory()
-     // {
-     //     return $this->belongsTo(
--    //         Subcategory::class,
-+    //         config('ecommerce.models.subcategory'),
-     //         'subcategory_id',
-     //         'id'
-     //     );
+     public function subcategory()
+     {
+         return $this->belongsTo(
+-            Subcategory::class,
++            config('ecommerce.models.subcategory'),
+             'subcategory_id',
+             'id'
+         );
 @@ -68,7 +68,7 @@ class Product extends Model implements ProductContract
-     // public function provider()
-     // {
-     //     return $this->belongsTo(
--    //         Provider::class,
-+    //         config('ecommerce.models.provider'),
-     //         'provider_id',
-     //         'id'
-     //     );
+     public function provider()
+     {
+         return $this->belongsTo(
+-            Provider::class,
++            config('ecommerce.models.provider'),
+             'provider_id',
+             'id'
+         );
 @@ -77,7 +77,7 @@ class Product extends Model implements ProductContract
      public function productVariants(): HasMany
      {

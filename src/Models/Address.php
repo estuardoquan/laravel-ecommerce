@@ -56,7 +56,7 @@ class Address extends Model
     public function order()
     {
         return $this->morphedByMany(
-            Order::class,
+            config('ecommerce.models.order'),
             'model',
             'model_has_addresses',
             'address_id',

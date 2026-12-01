@@ -58,7 +58,7 @@ class Order extends Model
     public function orderDetails()
     {
         return $this->hasMany(
-            OrderDetail::class,
+            config('ecommerce.models.order_detail'),
             'order_id',
             'id',
         );
