@@ -4,7 +4,7 @@ namespace EQ\LaravelEcommerce\Http\Controllers\Orders;
 
 use EQ\LaravelEcommerce\Http\Controllers\Controller;
 use EQ\LaravelEcommerce\Http\Requests\Settings\AddressStoreRequest;
-use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Order as ShopOrder;
+use EQ\LaravelEcommerce\Proxies\Shop\Order as ShopOrder;
 use EQ\LaravelEcommerce\Models\Address;
 use EQ\LaravelEcommerce\Models\Order;
 use Illuminate\Http\Request;

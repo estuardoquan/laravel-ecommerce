@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Categories;
 
-use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Category;
+use EQ\LaravelEcommerce\Proxies\Shop\Category;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;

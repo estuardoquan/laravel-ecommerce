@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Users;
 
 use App\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\JsonApi\Proxies\Shop\Account;
+use EQ\LaravelEcommerce\Proxies\Shop\Account;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use LaravelJsonApi\Core\Responses\DataResponse;
