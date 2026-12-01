@@ -47,32 +47,32 @@ class Product extends Model implements ProductContract
         ];
     }
 
-    // public function category()
-    // {
-    //     return $this->belongsTo(
-    //         Category::class,
-    //         'category_id',
-    //         'id'
-    //     );
-    // }
+    public function category()
+    {
+        return $this->belongsTo(
+            Category::class,
+            'category_id',
+            'id'
+        );
+    }
 
-    // public function subcategory()
-    // {
-    //     return $this->belongsTo(
-    //         Subcategory::class,
-    //         'subcategory_id',
-    //         'id'
-    //     );
-    // }
+    public function subcategory()
+    {
+        return $this->belongsTo(
+            Subcategory::class,
+            'subcategory_id',
+            'id'
+        );
+    }
 
-    // public function provider()
-    // {
-    //     return $this->belongsTo(
-    //         Provider::class,
-    //         'provider_id',
-    //         'id'
-    //     );
-    // }
+    public function provider()
+    {
+        return $this->belongsTo(
+            Provider::class,
+            'provider_id',
+            'id'
+        );
+    }
 
     public function productVariants(): HasMany
     {
@@ -84,7 +84,7 @@ class Product extends Model implements ProductContract
     }
 
     #[Scope]
-    public function whereNameLike(Builder $query, $value)
+    public function whereNameLike(Builder $query, string $value)
     {
         $v = '%' . $value . '%';
 

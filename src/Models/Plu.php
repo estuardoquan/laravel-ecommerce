@@ -42,16 +42,16 @@ class Plu extends Model implements PluContract
         ];
     }
 
-    // public function orderDetails()
-    // {
-    //     return $this->morphedByMany(
-    //         OrderDetail::class,
-    //         'model',
-    //         'model_has_plus',
-    //         'plu_id',
-    //         'model_id',
-    //     );
-    // }
+    public function orderDetails()
+    {
+        return $this->morphedByMany(
+            OrderDetail::class,
+            'model',
+            'model_has_plus',
+            'plu_id',
+            'model_id',
+        );
+    }
 
     public function products(): MorphToMany
     {
