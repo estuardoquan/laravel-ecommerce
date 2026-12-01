@@ -2,7 +2,6 @@
 
 namespace EQ\LaravelEcommerce\Traits;
 
-use EQ\LaravelEcommerce\Models\Address;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait MorphAddresses
@@ -10,7 +9,7 @@ trait MorphAddresses
     public function addresses(): MorphMany
     {
         return $this->morphMany(
-            Address::class,
+            config('ecommerce.models.address'),
             'model',
             'model_type',
             'model_id',

@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Product;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopProduct extends Proxy
@@ -11,10 +11,10 @@ class ShopProduct extends Proxy
     /**
      * ShopProduct constructor.
      *
-     * @param Product|null $product
+     * @param Model|null $product
      */
-    public function __construct(?Product $product)
+    public function __construct(?Model $product)
     {
-        parent::__construct($product ?: new Product());
+        parent::__construct($product ?: new (config('ecommerce.models.product'))());
     }
 }

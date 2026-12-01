@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Department;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopDepartment extends Proxy
@@ -11,10 +11,10 @@ class ShopDepartment extends Proxy
     /**
      * ShopDepartment constructor.
      *
-     * @param Department|null $department
+     * @param Model|null $department
      */
-    public function __construct(?Department $department)
+    public function __construct(?Model $department)
     {
-        parent::__construct($department ?: new Department());
+        parent::__construct($department ?: new (config('ecommerce.models.department'))());
     }
 }

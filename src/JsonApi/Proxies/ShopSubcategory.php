@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Subcategory;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopSubcategory extends Proxy
@@ -11,10 +11,10 @@ class ShopSubcategory extends Proxy
     /**
      * ShopSubcategory constructor.
      *
-     * @param Subcategory|null $subcategory
+     * @param Model|null $subcategory
      */
-    public function __construct(?Subcategory $subcategory)
+    public function __construct(?Model $subcategory)
     {
-        parent::__construct($subcategory ?: new Subcategory());
+        parent::__construct($subcategory ?: new (config('ecommerce.models.subcategory'))());
     }
 }

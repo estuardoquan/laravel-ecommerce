@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Address;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopAccount extends Proxy
@@ -11,10 +11,10 @@ class ShopAccount extends Proxy
     /**
      * ShopAccount constructor.
      *
-     * @param Address|null $user
+     * @param Model|null $user
      */
-    public function __construct(?Address $user)
+    public function __construct(?Model $user)
     {
-        parent::__construct($user ?: new Address());
+        parent::__construct($user ?: new (config('ecommerce.models.address'))());
     }
 }

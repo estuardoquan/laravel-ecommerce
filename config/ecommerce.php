@@ -12,9 +12,16 @@ return [
          * `EQ\LaravelGeolocation\Contracts\Geolocation` contract.
          */
 
+        'address' => \EQ\LaravelEcommerce\Models\Address::class,
+        'category' => \EQ\LaravelEcommerce\Models\Category::class,
+        'department' => \EQ\LaravelEcommerce\Models\Department::class,
+        'order' => \EQ\LaravelEcommerce\Models\Order::class,
+        'order_detail' => \EQ\LaravelEcommerce\Models\OrderDetail::class,
         'plu' => \EQ\LaravelEcommerce\Models\Plu::class,
         'product' => \EQ\LaravelEcommerce\Models\Product::class,
         'product_variant' => \EQ\LaravelEcommerce\Models\ProductVariant::class,
+        'provider' => \EQ\LaravelEcommerce\Models\Provider::class,
+        'subcategory' => \EQ\LaravelEcommerce\Models\Subcategory::class,
     ],
     'table_names' => [
 

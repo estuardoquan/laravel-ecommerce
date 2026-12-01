@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Plu;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopPlu extends Proxy
@@ -11,10 +11,10 @@ class ShopPlu extends Proxy
     /**
      * ShopPlu constructor.
      *
-     * @param Plu|null $plu
+     * @param Model|null $plu
      */
-    public function __construct(?Plu $plu)
+    public function __construct(?Model $plu)
     {
-        parent::__construct($plu ?: new Plu());
+        parent::__construct($plu ?: new (config('ecommerce.models.plu'))());
     }
 }

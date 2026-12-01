@@ -2,7 +2,6 @@
 
 namespace EQ\LaravelEcommerce\Traits;
 
-use EQ\LaravelEcommerce\Models\Address;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 trait HasAddreses
@@ -10,7 +9,7 @@ trait HasAddreses
     public function addresses(): BelongsToMany
     {
         return $this->morphToMany(
-            Address::class,
+            config('ecommerce.models.address'),
             'model',
             'model_has_addresses',
             'model_id',

@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Provider;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopProvider extends Proxy
@@ -11,10 +11,10 @@ class ShopProvider extends Proxy
     /**
      * ShopProvider constructor.
      *
-     * @param Provider|null $Provider
+     * @param Model|null $Provider
      */
-    public function __construct(?Provider $provider)
+    public function __construct(?Model $provider)
     {
-        parent::__construct($provider ?: new Provider());
+        parent::__construct($provider ?: new (config('ecommerce.models.provider'))());
     }
 }

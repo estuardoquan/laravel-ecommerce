@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\JsonApi\Proxies;
 
-use EQ\LaravelEcommerce\Models\Order;
+use Illuminate\Database\Eloquent\Model;
 use LaravelJsonApi\Eloquent\Proxy;
 
 class ShopOrder extends Proxy
@@ -11,10 +11,10 @@ class ShopOrder extends Proxy
     /**
      * ShopOrder constructor.
      *
-     * @param Order|null $order
+     * @param Model|null $order
      */
-    public function __construct(?Order $order)
+    public function __construct(?Model $order)
     {
-        parent::__construct($order ?: new Order());
+        parent::__construct($order ?: new (config('ecommerce.models.order'))());
     }
 }
