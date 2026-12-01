@@ -1,0 +1,63 @@
+<?php
+
+namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Plus\Relationships\ProductVariants;
+
+use App\Models\User;
+use EQ\LaravelEcommerce\Models\Plu;
+use EQ\LaravelEcommerce\Models\ProductVariant;
+use EQ\LaravelEcommerce\Tests\TestCase;
+use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Test;
+
+class IndexPlusProductVariantsTest extends TestCase
+{
+    private Plu $plu;
+
+    private string $route;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $variant = ProductVariant::factory()
+            ->forProduct()
+            ->create();
+
+        $this->plu = Plu::factory()
+            ->hasAttached($variant)
+            ->hasAttached($variant->product)
+            ->create();
+
+        $this->route = route('v1.admins.plus.product-variants', $this->plu);
+    }
+
+    #[Test]
+    public function admin_user_can_index_plus_product_variants(): void
+    {
+        Passport::actingAs($this->admin, [], 'api');
+
+        $this->jsonApi()
+            ->expects('product-variants')
+            ->get($this->route)
+            ->assertFetchedMany($this->plu->productVariants);
+    }
+    #[Test]
+    public function auth_user_can_not_index_plus_product_variants(): void
+    {
+        $user = User::factory()->create();
+
+        Passport::actingAs($user, [], 'api');
+
+        $this->jsonApi()
+            ->get($this->route)
+            ->assertErrorStatus(['status' => '403']);
+    }
+
+    #[Test]
+    public function guest_user_can_not_index_plus_product_variants(): void
+    {
+        $this->jsonApi()
+            ->get($this->route)
+            ->assertErrorStatus(['status' => '401']);
+    }
+}

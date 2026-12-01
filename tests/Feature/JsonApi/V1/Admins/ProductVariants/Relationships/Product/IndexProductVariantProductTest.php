@@ -1,0 +1,62 @@
+<?php
+
+namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\ProductVariants\Relationships\Product;
+
+use App\Models\User;
+use EQ\LaravelEcommerce\Models\ProductVariant;
+use EQ\LaravelEcommerce\Tests\TestCase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Test;
+
+class IndexProductVariantProductTest extends TestCase
+{
+    private ProductVariant $variant;
+
+    private string $route;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->variant = ProductVariant::factory()
+            ->forProduct()
+            ->create();
+
+        $this->route = route(
+            'v1.admins.product-variants.product',
+            $this->variant
+        );
+    }
+
+    #[Test]
+    public function admin_user_can_index_products_variants_product(): void
+    {
+        Passport::actingAs($this->admin, [], 'api');
+
+        $this->jsonApi()
+            ->expects('products')
+            ->get($this->route)
+            ->assertFetchedOne($this->variant->product);
+    }
+
+    #[Test]
+    public function auth_user_can_not_index_products_variants_product(): void
+    {
+        $user = User::factory()->create();
+
+        Passport::actingAs($user, [], 'api');
+
+        $this->jsonApi()
+            ->get($this->route)
+            ->assertErrorStatus(['status' => '403']);
+    }
+
+    #[Test]
+    public function guest_user_can_not_index_products_variants_product(): void
+    {
+        $this->jsonApi()
+            ->get($this->route)
+            ->assertErrorStatus(['status' => '401']);
+    }
+}
