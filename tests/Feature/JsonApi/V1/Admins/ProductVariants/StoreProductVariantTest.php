@@ -29,7 +29,7 @@ class StoreProductVariantTest extends TestCase
             ->create();
 
         $this->related = [
-            'product' => $this->product->id
+            'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]]
         ];
 
         $this->attributes = [
@@ -73,7 +73,7 @@ class StoreProductVariantTest extends TestCase
             ->make();
 
         $related = array_merge($this->related, [
-            'plus' => [$plu->id],
+            'plus' => ['data' => [['type' => 'plus', 'id' => (string) $plu->getRouteKey()]]],
         ]);
 
         $data = ['type' => 'product-variants', 'attributes' => $variant->only($this->attributes), 'relationships' => $related];
@@ -222,7 +222,7 @@ class StoreProductVariantTest extends TestCase
         $this->product->plus()->attach($plu);
 
         $related = array_merge($this->related, [
-            'plus' => $plu->id,
+            'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plu->getRouteKey()]],
         ]);
 
         $variant = ProductVariant::factory()

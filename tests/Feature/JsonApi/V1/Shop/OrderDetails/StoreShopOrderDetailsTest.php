@@ -59,14 +59,12 @@ class StoreShopOrderDetailsTest extends TestCase
             ->whereHasVariantsKeyValue([
                 $v[0]->key => $v[0]->value,
                 $v[1]->key => $v[1]->value,
-            ])->get()
-            ->map(function ($v) {
-                return $v->id;
-            });
+            ])->get();
 
         $this->data = [
             'attributes' => ['quantity'],
-            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plus]]],
+            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => $plus
+                    ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()]],
         ];
 
         $this->route = route('v1.shop.order-details.store');
@@ -322,12 +320,10 @@ class StoreShopOrderDetailsTest extends TestCase
             ->whereHasVariantsKeyValue([
                 $v[0]->key => $v[0]->value,
                 $v[2]->key => $v[2]->value,
-            ])->get()
-            ->map(function ($v) {
-                return $v->id;
-            });
+            ])->get();
 
-        $this->data['related']['plus'] = $plus;
+        $this->data['related']['plus'] = ['data' => $plus
+            ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()];
 
         $data = ['type' => 'order-details', 'attributes' => $order_detail->only($this->data['attributes']), 'relationships' => $this->data['related']];
 

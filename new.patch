@@ -1,0 +1,59 @@
+diff --git a/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php b/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
+index 3b970a6..dc849fc 100644
+--- a/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
++++ b/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
+@@ -30,5 +30,5 @@ class StoreProductVariantTest extends TestCase
+ 
+         $this->related = [
+-            'product' => $this->product->id
++            'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]]
+         ];
+ 
+@@ -74,5 +74,5 @@ class StoreProductVariantTest extends TestCase
+ 
+         $related = array_merge($this->related, [
+-            'plus' => [$plu->id],
++            'plus' => ['data' => [['type' => 'plus', 'id' => (string) $plu->getRouteKey()]]],
+         ]);
+ 
+@@ -223,5 +223,5 @@ class StoreProductVariantTest extends TestCase
+ 
+         $related = array_merge($this->related, [
+-            'plus' => $plu->id,
++            'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plu->getRouteKey()]],
+         ]);
+ 
+diff --git a/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php b/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
+index 104120e..802221d 100644
+--- a/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
++++ b/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
+@@ -60,12 +60,10 @@ class StoreShopOrderDetailsTest extends TestCase
+                 $v[0]->key => $v[0]->value,
+                 $v[1]->key => $v[1]->value,
+-            ])->get()
+-            ->map(function ($v) {
+-                return $v->id;
+-            });
++            ])->get();
+ 
+         $this->data = [
+             'attributes' => ['quantity'],
+-            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plus]]],
++            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => $plus
++                    ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()]],
+         ];
+ 
+@@ -323,10 +321,8 @@ class StoreShopOrderDetailsTest extends TestCase
+                 $v[0]->key => $v[0]->value,
+                 $v[2]->key => $v[2]->value,
+-            ])->get()
+-            ->map(function ($v) {
+-                return $v->id;
+-            });
++            ])->get();
+ 
+-        $this->data['related']['plus'] = $plus;
++        $this->data['related']['plus'] = ['data' => $plus
++            ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()];
+ 
+         $data = ['type' => 'order-details', 'attributes' => $order_detail->only($this->data['attributes']), 'relationships' => $this->data['related']];
