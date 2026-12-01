@@ -54,11 +54,19 @@ class EcommerceServiceProvider extends ServiceProvider
             __DIR__ . '/../config/ecommerce.php' => config_path('ecommerce.php'),
         ], 'ecommerce-config');
 
-        $this->publishes([
-            __DIR__ . '/../database/migrations/create_products_table.php' => $this->getMigrationFileName('create_products_table.php'),
-            __DIR__ . '/../database/migrations/create_orders_table.php' => $this->getMigrationFileName('create_orders_table.php'),
-            __DIR__ . '/../database/migrations/create_order_details_table.php' => $this->getMigrationFileName('create_order_details_table.php'),
-        ], 'ecommerce-migrations');
+        $migrations = [
+            'create_addresses_table.php',
+            'create_providers_table.php',
+            'create_departments_table.php',
+            'create_products_table.php',
+            'create_files_table.php',
+            'create_orders_table.php',
+            'create_order_details_table.php',
+        ];
+
+        $this->publishes(Collection::make($migrations)->mapWithKeys(fn($migration, $index) => [
+            __DIR__ . '/../database/migrations/' . $migration => $this->getMigrationFileName($migration, $index),
+        ])->all(), 'ecommerce-migrations');
     }
 
     protected function registerCommands(): void
@@ -117,9 +125,9 @@ class EcommerceServiceProvider extends ServiceProvider
     /**
      * Returns existing migration file if found, else uses the current timestamp.
      */
-    protected function getMigrationFileName(string $migrationFileName): string
+    protected function getMigrationFileName(string $migrationFileName, int $offset = 0): string
     {
-        $timestamp = date('Y_m_d_His');
+        $timestamp = date('Y_m_d_His', time() + $offset);
 
         $filesystem = $this->app->make(Filesystem::class);
 

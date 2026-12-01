@@ -4,7 +4,7 @@ namespace App\JsonApi\V1\Shop;
 
 use App\Models\User;
 use EQ\LaravelEcommerce\Models;
-use App\Observers;
+use EQ\LaravelEcommerce\Observers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use LaravelJsonApi\Core\Server\Server as BaseServer;

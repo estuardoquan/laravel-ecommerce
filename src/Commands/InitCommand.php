@@ -56,7 +56,11 @@ class InitCommand extends Command
     protected function configureUuid(): bool
     {
         $ecommerce = array_merge(
+            glob(database_path('migrations/*_create_addresses_table.php')),
+            glob(database_path('migrations/*_create_providers_table.php')),
+            glob(database_path('migrations/*_create_departments_table.php')),
             glob(database_path('migrations/*_create_products_table.php')),
+            glob(database_path('migrations/*_create_files_table.php')),
             glob(database_path('migrations/*_create_orders_table.php')),
             glob(database_path('migrations/*_create_order_details_table.php')),
         );
