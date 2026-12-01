@@ -10,9 +10,11 @@ use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Passport\PassportServiceProvider;
 use LaravelJsonApi\Core\Exceptions\JsonApiException;
+use LaravelJsonApi\Encoder\Neomerx\ServiceProvider as JsonApiEncoderServiceProvider;
 use LaravelJsonApi\Exceptions\ExceptionParser;
 use LaravelJsonApi\Laravel\ServiceProvider as JsonApiServiceProvider;
 use LaravelJsonApi\Testing\MakesJsonApiRequests;
+use LaravelJsonApi\Validation\ServiceProvider as JsonApiValidationServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Spatie\Permission\PermissionServiceProvider;
 
@@ -52,6 +54,8 @@ abstract class TestCase extends Orchestra
         return [
             PassportServiceProvider::class,
             PermissionServiceProvider::class,
+            JsonApiEncoderServiceProvider::class,
+            JsonApiValidationServiceProvider::class,
             JsonApiServiceProvider::class,
             EcommerceServiceProvider::class,
         ];
