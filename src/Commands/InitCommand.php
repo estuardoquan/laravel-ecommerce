@@ -1,0 +1,187 @@
+<?php
+
+namespace EQ\LaravelEcommerce\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Filesystem\Filesystem;
+use Symfony\Component\Process\Process;
+
+class InitCommand extends Command
+{
+    protected $signature = 'ecommerce:init
+                            {--uuid : Copy the models to app/Models with HasUuids and use UUID keys in the published migrations}
+                            {--composer=global : Absolute path to the Composer binary which should be used to install packages}';
+
+    protected $description = 'Install spatie/laravel-permission and publish the ecommerce and permission config and migrations';
+
+    public function handle(): int
+    {
+        if (! $this->hasComposerPackage('spatie/laravel-permission')
+            && ! $this->requireComposerPackages(['spatie/laravel-permission:^8.5'])) {
+            $this->components->error('spatie/laravel-permission could not be installed.');
+
+            return self::FAILURE;
+        }
+
+        // A package required in this process is not registered until the next one.
+        foreach (['ecommerce-config', 'ecommerce-migrations', 'permission-config', 'permission-migrations'] as $tag) {
+            if (! $this->runArtisan(['vendor:publish', '--tag=' . $tag])) {
+                $this->components->error("vendor:publish --tag={$tag} failed.");
+
+                return self::FAILURE;
+            }
+        }
+
+        if ($this->option('uuid')) {
+            if (! $this->configureUuid()) {
+                return self::FAILURE;
+            }
+        } else {
+            $this->configurePermissionModels('EQ\LaravelEcommerce\Models');
+        }
+
+        $this->components->info('Ecommerce initialized.');
+
+        return self::SUCCESS;
+    }
+
+    protected function configureUuid(): bool
+    {
+        $ecommerce = array_merge(
+            glob(database_path('migrations/*_create_products_table.php')),
+            glob(database_path('migrations/*_create_orders_table.php')),
+            glob(database_path('migrations/*_create_order_details_table.php')),
+        );
+
+        $permission = glob(database_path('migrations/*_create_permission_tables.php'));
+
+        if (empty($ecommerce) || empty($permission) || ! file_exists(config_path('permission.php')) || ! file_exists(config_path('ecommerce.php'))) {
+            $this->components->error('The published migrations, config/permission.php or config/ecommerce.php were not found.');
+
+            return false;
+        }
+
+        foreach ($ecommerce as $migration) {
+            $this->replaceInFile('$table->id();', "\$table->uuid('id')->primary();", $migration);
+            $this->replaceInFile('$table->unsignedBigInteger(', '$table->uuid(', $migration);
+        }
+
+        foreach ($permission as $migration) {
+            $this->replaceInFile('$table->id(); // permission id', "\$table->uuid('id')->primary(); // permission id", $migration);
+            $this->replaceInFile('$table->id(); // role id', "\$table->uuid('id')->primary(); // role id", $migration);
+            $this->replaceInFile('$table->unsignedBigInteger($pivotPermission);', '$table->uuid($pivotPermission);', $migration);
+            $this->replaceInFile('$table->unsignedBigInteger($pivotRole);', '$table->uuid($pivotRole);', $migration);
+            $this->replaceInFile("\$table->unsignedBigInteger(\$columnNames['model_morph_key']);", "\$table->uuid(\$columnNames['model_morph_key']);", $migration);
+        }
+
+        (new Filesystem)->ensureDirectoryExists(app_path('Models'));
+
+        foreach (glob(__DIR__ . '/../Models/*.php') as $source) {
+            $target = app_path('Models/' . basename($source));
+
+            if (file_exists($target)) {
+                $this->components->warn('app/Models/' . basename($source) . ' already exists; skipped.');
+
+                continue;
+            }
+
+            copy($source, $target);
+
+            $this->replaceInFile('namespace EQ\LaravelEcommerce\Models;', 'namespace App\Models;', $target);
+
+            $this->addHasUuids($target);
+        }
+
+        $this->configurePermissionModels('App\Models');
+
+        $this->replaceInFile('\EQ\LaravelEcommerce\Models\\', '\App\Models\\', config_path('ecommerce.php'));
+
+        return true;
+    }
+
+    protected function configurePermissionModels(string $namespace): void
+    {
+        $config = config_path('permission.php');
+
+        $this->replaceInFile('use Spatie\Permission\Models\Permission;', "use {$namespace}\\Permission;", $config);
+        $this->replaceInFile('use Spatie\Permission\Models\Role;', "use {$namespace}\\Role;", $config);
+    }
+
+    protected function addHasUuids(string $path): void
+    {
+        $model = file_get_contents($path);
+
+        if (str_contains($model, 'use Illuminate\Database\Eloquent\Concerns\HasUuids;')) {
+            return;
+        }
+
+        $model = preg_replace_callback('/(?:^use [^;]+;\n)+/m', function ($matches) {
+            $imports = array_filter(explode("\n", $matches[0]));
+            $imports[] = 'use Illuminate\Database\Eloquent\Concerns\HasUuids;';
+
+            sort($imports);
+
+            return implode("\n", $imports) . "\n";
+        }, $model, 1, $count);
+
+        if ($count === 0) {
+            $model = str_replace("namespace App\\Models;\n", "namespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Concerns\\HasUuids;\n", $model);
+        }
+
+        [$header, $body] = explode("\nclass ", $model, 2);
+
+        if (preg_match('/^([^\n]*\n\{\n)    use ([^;]+);/', $body, $matches)) {
+            $traits = array_map('trim', explode(',', $matches[2]));
+            $traits[] = 'HasUuids';
+
+            sort($traits);
+
+            $body = $matches[1] . '    use ' . implode(', ', $traits) . ';' . substr($body, strlen($matches[0]));
+        } elseif (preg_match('/^([^\n]*\n\{\n)\}/', $body, $matches)) {
+            $body = $matches[1] . "    use HasUuids;\n}" . substr($body, strlen($matches[0]));
+        } else {
+            $body = preg_replace('/^([^\n]*\n\{\n)/', "\$1    use HasUuids;\n\n", $body, 1);
+        }
+
+        file_put_contents($path, $header . "\nclass " . $body);
+    }
+
+    protected function hasComposerPackage(string $package): bool
+    {
+        $packages = json_decode(file_get_contents(base_path('composer.json')), true);
+
+        return array_key_exists($package, $packages['require'] ?? [])
+            || array_key_exists($package, $packages['require-dev'] ?? []);
+    }
+
+    protected function requireComposerPackages(array $packages): bool
+    {
+        $composer = $this->option('composer');
+
+        if ($composer !== 'global') {
+            $command = ['php', $composer, 'require'];
+        }
+
+        $command = array_merge($command ?? ['composer', 'require'], $packages);
+
+        return (new Process($command, base_path(), ['COMPOSER_MEMORY_LIMIT' => '-1']))
+            ->setTimeout(null)
+            ->run(function ($type, $output) {
+                $this->output->write($output);
+            }) === 0;
+    }
+
+    protected function runArtisan(array $arguments): bool
+    {
+        return (new Process([\Illuminate\Support\php_binary(), 'artisan', ...$arguments], base_path()))
+            ->setTimeout(null)
+            ->run(function ($type, $output) {
+                $this->output->write($output);
+            }) === 0;
+    }
+
+    protected function replaceInFile(string $search, string $replace, string $path): void
+    {
+        file_put_contents($path, str_replace($search, $replace, file_get_contents($path)));
+    }
+}

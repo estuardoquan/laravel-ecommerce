@@ -13,11 +13,11 @@ return new class extends Migration
     {
 
         Schema::create('products', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
 
-            $table->uuid('category_id')->nullable();
-            $table->uuid('subcategory_id')->nullable();
-            $table->uuid('provider_id')->nullable();
+            $table->unsignedBigInteger('category_id')->nullable();
+            $table->unsignedBigInteger('subcategory_id')->nullable();
+            $table->unsignedBigInteger('provider_id')->nullable();
 
             $table->boolean('active')->default(false);
 
@@ -46,8 +46,8 @@ return new class extends Migration
         });
 
         Schema::create('product_variants', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('product_id');
+            $table->id();
+            $table->unsignedBigInteger('product_id');
 
             $table->string('key');
             $table->string('value');
@@ -64,7 +64,7 @@ return new class extends Migration
         });
 
         Schema::create('plus', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
 
             $table->decimal('price', 8, 2)->nullable();
             $table->integer('stock')->default(0)->nullable();
@@ -76,9 +76,9 @@ return new class extends Migration
         });
 
         Schema::create('model_has_plus', function (Blueprint $table) {
-            $table->uuid('plu_id');
+            $table->unsignedBigInteger('plu_id');
 
-            $table->uuid('model_id');
+            $table->unsignedBigInteger('model_id');
             $table->string('model_type');
 
             $table->index(['model_id', 'model_type'], 'model_has_plus_model_id_model_type_index');

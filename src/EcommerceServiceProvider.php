@@ -3,7 +3,7 @@
 namespace EQ\LaravelEcommerce;
 
 use EQ\LaravelEcommerce\Commands\CacheResetCommand;
-use EQ\LaravelEcommerce\Commands\PermissionCommand;
+use EQ\LaravelEcommerce\Commands\InitCommand;
 use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
 use EQ\LaravelEcommerce\Contracts\Product as ProductContract;
 use EQ\LaravelEcommerce\Contracts\ProductVariant as ProductVariantContract;
@@ -69,7 +69,7 @@ class EcommerceServiceProvider extends ServiceProvider
 
         $this->commands([
             CacheResetCommand::class,
-            PermissionCommand::class,
+            InitCommand::class,
         ]);
     }
 

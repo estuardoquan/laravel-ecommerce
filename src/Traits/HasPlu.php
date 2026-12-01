@@ -2,7 +2,6 @@
 
 namespace EQ\LaravelEcommerce\Traits;
 
-use EQ\LaravelEcommerce\Models\Plu;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 trait HasPlu
@@ -10,7 +9,7 @@ trait HasPlu
     public function plus(): BelongsToMany
     {
         return $this->morphToMany(
-            Plu::class,
+            config('ecommerce.models.plu'),
             'model',
             'model_has_plus',
             'model_id',
