@@ -3,15 +3,12 @@
 namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Orders;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Order;
 use EQ\LaravelEcommerce\Tests\TestCase;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 
 class StoreOrderTest extends TestCase
 {
-    private Order $order;
-
     private User $user;
 
     private array $data;
@@ -24,11 +21,7 @@ class StoreOrderTest extends TestCase
 
         $this->user = User::factory()->create();
 
-        $this->order = Order::factory()
-            ->make();
-
         $this->data = [
-            'attributes' => [],
             'related' => ['user' => ['data' => ['type' => 'users', 'id' => (string) $this->user->getRouteKey()]]],
         ];
 
@@ -40,7 +33,7 @@ class StoreOrderTest extends TestCase
     {
         Passport::actingAs($this->admin, [], 'api');
 
-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
+        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
 
         $response = $this->jsonApi()
             ->expects('orders')
@@ -61,7 +54,7 @@ class StoreOrderTest extends TestCase
     {
         Passport::actingAs($this->admin, [], 'api');
 
-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes'])];
+        $data = ['type' => 'orders'];
 
         $this->jsonApi()
             ->withData($data)
@@ -74,7 +67,7 @@ class StoreOrderTest extends TestCase
     {
         Passport::actingAs($this->user, [], 'api');
 
-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
+        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
 
         $this->jsonApi()
             ->withData($data)
@@ -85,7 +78,7 @@ class StoreOrderTest extends TestCase
     #[Test]
     public function guest_user_can_not_store_any_order(): void
     {
-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
+        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
 
         $this->jsonApi()
             ->withData($data)

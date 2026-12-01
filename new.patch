@@ -1,59 +1,110 @@
-diff --git a/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php b/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
-index 3b970a6..dc849fc 100644
---- a/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
-+++ b/tests/Feature/JsonApi/V1/Admins/ProductVariants/StoreProductVariantTest.php
-@@ -30,5 +30,5 @@ class StoreProductVariantTest extends TestCase
+diff --git a/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php b/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php
+index caf0646..b8cf66e 100644
+--- a/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php
++++ b/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php
+@@ -4,5 +4,4 @@ namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Orders;
  
-         $this->related = [
--            'product' => $this->product->id
-+            'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]]
-         ];
+ use App\Models\User;
+-use EQ\LaravelEcommerce\Models\Order;
+ use EQ\LaravelEcommerce\Tests\TestCase;
+ use Laravel\Passport\Passport;
+@@ -11,6 +10,4 @@ use PHPUnit\Framework\Attributes\Test;
+ class StoreOrderTest extends TestCase
+ {
+-    private Order $order;
+-
+     private User $user;
  
-@@ -74,5 +74,5 @@ class StoreProductVariantTest extends TestCase
+@@ -25,9 +22,5 @@ class StoreOrderTest extends TestCase
+         $this->user = User::factory()->create();
  
-         $related = array_merge($this->related, [
--            'plus' => [$plu->id],
-+            'plus' => ['data' => [['type' => 'plus', 'id' => (string) $plu->getRouteKey()]]],
-         ]);
- 
-@@ -223,5 +223,5 @@ class StoreProductVariantTest extends TestCase
- 
-         $related = array_merge($this->related, [
--            'plus' => $plu->id,
-+            'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plu->getRouteKey()]],
-         ]);
- 
-diff --git a/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php b/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
-index 104120e..802221d 100644
---- a/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
-+++ b/tests/Feature/JsonApi/V1/Shop/OrderDetails/StoreShopOrderDetailsTest.php
-@@ -60,12 +60,10 @@ class StoreShopOrderDetailsTest extends TestCase
-                 $v[0]->key => $v[0]->value,
-                 $v[1]->key => $v[1]->value,
--            ])->get()
--            ->map(function ($v) {
--                return $v->id;
--            });
-+            ])->get();
- 
+-        $this->order = Order::factory()
+-            ->make();
+-
          $this->data = [
-             'attributes' => ['quantity'],
--            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => ['type' => 'plus', 'id' => (string) $plus]]],
-+            'related' => ['order' => ['data' => ['type' => 'orders', 'id' => (string) $this->order->getRouteKey()]], 'product' => ['data' => ['type' => 'products', 'id' => (string) $this->product->getRouteKey()]], 'plus' => ['data' => $plus
-+                    ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()]],
+-            'attributes' => [],
+             'related' => ['user' => ['data' => ['type' => 'users', 'id' => (string) $this->user->getRouteKey()]]],
          ];
+@@ -41,5 +34,5 @@ class StoreOrderTest extends TestCase
+         Passport::actingAs($this->admin, [], 'api');
  
-@@ -323,10 +321,8 @@ class StoreShopOrderDetailsTest extends TestCase
-                 $v[0]->key => $v[0]->value,
-                 $v[2]->key => $v[2]->value,
--            ])->get()
--            ->map(function ($v) {
--                return $v->id;
--            });
-+            ])->get();
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
  
--        $this->data['related']['plus'] = $plus;
-+        $this->data['related']['plus'] = ['data' => $plus
-+            ->map(fn ($related) => ['type' => 'plus', 'id' => (string) $related->getRouteKey()])->all()];
+         $response = $this->jsonApi()
+@@ -62,5 +55,5 @@ class StoreOrderTest extends TestCase
+         Passport::actingAs($this->admin, [], 'api');
  
-         $data = ['type' => 'order-details', 'attributes' => $order_detail->only($this->data['attributes']), 'relationships' => $this->data['related']];
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes'])];
++        $data = ['type' => 'orders'];
+ 
+         $this->jsonApi()
+@@ -75,5 +68,5 @@ class StoreOrderTest extends TestCase
+         Passport::actingAs($this->user, [], 'api');
+ 
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
+ 
+         $this->jsonApi()
+@@ -86,5 +79,5 @@ class StoreOrderTest extends TestCase
+     public function guest_user_can_not_store_any_order(): void
+     {
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
+ 
+         $this->jsonApi()
+diff --git a/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php b/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php
+index 7cbee5b..26fe77f 100644
+--- a/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php
++++ b/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php
+@@ -4,5 +4,4 @@ namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Orders;
+ 
+ use App\Models\User;
+-use EQ\LaravelEcommerce\Models\Order;
+ use EQ\LaravelEcommerce\Tests\TestCase;
+ use Laravel\Passport\Passport;
+@@ -11,6 +10,4 @@ use PHPUnit\Framework\Attributes\Test;
+ class StoreShopOrderTest extends TestCase
+ {
+-    private Order $order;
+-
+     private User $user;
+ 
+@@ -25,9 +22,5 @@ class StoreShopOrderTest extends TestCase
+         $this->user = User::factory()->create();
+ 
+-        $this->order = Order::factory()
+-            ->make();
+-
+         $this->data = [
+-            'attributes' => [],
+             'related' => ['user' => ['data' => ['type' => 'users', 'id' => (string) $this->user->getRouteKey()]]],
+         ];
+@@ -41,5 +34,5 @@ class StoreShopOrderTest extends TestCase
+         Passport::actingAs($this->user, [], 'api');
+ 
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
+ 
+         $response = $this->jsonApi()
+@@ -62,5 +55,5 @@ class StoreShopOrderTest extends TestCase
+         Passport::actingAs($this->user, [], 'api');
+ 
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes'])];
++        $data = ['type' => 'orders'];
+ 
+         $this->jsonApi()
+@@ -77,5 +70,5 @@ class StoreShopOrderTest extends TestCase
+         Passport::actingAs($user, [], 'api');
+ 
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
+ 
+         $this->jsonApi()
+@@ -88,5 +81,5 @@ class StoreShopOrderTest extends TestCase
+     public function guest_user_can_not_store_any_shop_order(): void
+     {
+-        $data = ['type' => 'orders', 'attributes' => $this->order->only($this->data['attributes']), 'relationships' => $this->data['related']];
++        $data = ['type' => 'orders', 'relationships' => $this->data['related']];
+ 
+         $this->jsonApi()
