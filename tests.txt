@@ -5,13 +5,13 @@ Configuration: /var/www/html/phpunit.xml
 
 ...............................................................  63 / 423 ( 14%)
 ...........................................................[31;1mE[0m[31;1mE[0m[31;1mE[0m. 126 / 423 ( 29%)
-..[41;37mF[0m[41;37mF[0m[41;37mF[0m.......................................................... 189 / 423 ( 44%)
+............................................................... 189 / 423 ( 44%)
 ............................................................... 252 / 423 ( 59%)
 ....................................................[41;37mF[0m..[41;37mF[0m......[41;37mF[0m 315 / 423 ( 74%)
-[41;37mF[0m........[41;37mF[0m[41;37mF[0m..........................[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m..........[41;37mF[0m[41;37mF[0m[41;37mF[0m.[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m.. 378 / 423 ( 89%)
+[41;37mF[0m........[41;37mF[0m[41;37mF[0m..........................[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m..............[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m.. 378 / 423 ( 89%)
 .......[31;1mE[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m......[41;37mF[0m[41;37mF[0m....[41;37mF[0m[41;37mF[0m........[41;37mF[0m[41;37mF[0m..........                   423 / 423 (100%)
 
-Time: 00:27.966, Memory: 92.50 MB
+Time: 00:27.849, Memory: 92.50 MB
 
 There were 4 errors:
 
@@ -135,82 +135,9 @@ Error: Call to a member function pluck() on null
 
 --
 
-There were 31 failures:
+There were 25 failures:
 
-1) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Orders\StoreOrderTest::admin_user_can_store_order
-Failed asserting that the HTTP status 400 is 201. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:427
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:309
-/var/www/html/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php:49
-
-2) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Orders\StoreOrderTest::admin_user_order_relationship_user_is_required
-Failed asserting that the HTTP status 400 is 422. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:148
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:643
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:711
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:625
-/var/www/html/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php:69
-
-3) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Orders\StoreOrderTest::auth_user_can_not_store_order
-Failed asserting that the HTTP status 400 is 403. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:148
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:643
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:711
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:625
-/var/www/html/tests/Feature/JsonApi/V1/Admins/Orders/StoreOrderTest.php:82
-
-4) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Users\IndexUsersTest::admin_user_can_index_any_user
+1) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Users\IndexUsersTest::admin_user_can_index_any_user
 Failed asserting that the HTTP status 403 is 200. The response errors were:
 {
     "errors": [
@@ -231,7 +158,7 @@ Failed asserting that the HTTP status 403 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Admins/Users/IndexUsersTest.php:37
 
-5) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Users\ShowUsersTest::admin_user_can_read_any_user
+2) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Users\ShowUsersTest::admin_user_can_read_any_user
 Failed asserting that the HTTP status 403 is 200. The response errors were:
 {
     "errors": [
@@ -252,7 +179,7 @@ Failed asserting that the HTTP status 403 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Admins/Users/ShowUsersTest.php:34
 
-6) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::auth_user_can_index_shop_active_categories_active_products
+3) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::auth_user_can_index_shop_active_categories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -761,7 +688,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Categories/Relationships/Products/IndexShopCategoriesProductsTest.php:41
 
-7) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::guest_user_can_index_shop_active_categories_active_products
+4) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::guest_user_can_index_shop_active_categories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -1270,7 +1197,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Categories/Relationships/Products/IndexShopCategoriesProductsTest.php:50
 
-8) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::auth_user_can_index_shop_active_departments_active_products
+5) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::auth_user_can_index_shop_active_departments_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -1779,7 +1706,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Departments/Relationships/Products/IndexShopDepartmentsProductsTest.php:46
 
-9) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::guest_user_can_index_shop_active_departments_active_products
+6) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::guest_user_can_index_shop_active_departments_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -2288,7 +2215,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Departments/Relationships/Products/IndexShopDepartmentsProductsTest.php:55
 
-10) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_update_shop_order_details
+7) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_update_shop_order_details
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -2993,7 +2920,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:53
 
-11) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_order
+8) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_order
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -3698,7 +3625,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:80
 
-12) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_product
+9) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_product
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -4403,7 +4330,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:108
 
-13) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_plus
+10) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_plus
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -5108,88 +5035,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:139
 
-14) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Orders\StoreShopOrderTest::auth_user_can_store_shop_order
-Failed asserting that the HTTP status 400 is 201. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:427
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:309
-/var/www/html/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php:49
-
-15) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Orders\StoreShopOrderTest::auth_user_shop_order_relationship_user_is_required
-Failed asserting that the HTTP status 400 is 422. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:148
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:643
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:711
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:625
-/var/www/html/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php:69
-
-16) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Orders\StoreShopOrderTest::auth_user_can_not_store_another_users_shop_order
-Failed asserting that the HTTP status 400 is 404. The response errors were:
-{
-    "errors": [
-        {
-            "detail": "The member attributes must be an object.",
-            "source": {
-                "pointer": "/data/attributes"
-            },
-            "status": "400",
-            "title": "Non-Compliant JSON:API Document"
-        },
-        {
-            "detail": "The related resource does not exist.",
-            "source": {
-                "pointer": "/data/relationships/user"
-            },
-            "status": "404",
-            "title": "Not Found"
-        }
-    ],
-    "jsonapi": {
-        "version": "1.0"
-    }
-}.
-
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:57
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:148
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:643
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/HttpAssert.php:711
-/var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:625
-/var/www/html/tests/Feature/JsonApi/V1/Shop/Orders/StoreShopOrderTest.php:84
-
-17) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::auth_user_can_index_active_shop_products
+11) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::auth_user_can_index_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -5698,7 +5544,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/IndexShopProductsTest.php:47
 
-18) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::guest_user_can_index_active_shop_products
+12) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::guest_user_can_index_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -6207,7 +6053,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/IndexShopProductsTest.php:56
 
-19) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::auth_user_can_include_category_in_shop_products_index
+13) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::auth_user_can_include_category_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -6716,7 +6562,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryIndexTest.php:40
 
-20) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::guest_user_can_include_category_in_shop_products_index
+14) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::guest_user_can_include_category_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -7225,7 +7071,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryIndexTest.php:51
 
-21) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::auth_user_can_include_category_in_shop_products_show
+15) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::auth_user_can_include_category_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -7734,7 +7580,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryShowTest.php:40
 
-22) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::guest_user_can_include_category_in_shop_products_show
+16) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::guest_user_can_include_category_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -8243,7 +8089,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryShowTest.php:51
 
-23) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsIndexTest::guest_user_can_include_variants_in_shop_products_index
+17) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsIndexTest::guest_user_can_include_variants_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -8752,7 +8598,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsIndexTest.php:53
 
-24) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::auth_user_can_include_variants_in_shop_products_show
+18) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::auth_user_can_include_variants_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -9261,7 +9107,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsShowTest.php:40
 
-25) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::guest_user_can_include_variants_in_shop_products_show
+19) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::guest_user_can_include_variants_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -9770,7 +9616,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsShowTest.php:51
 
-26) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::user_can_read_active_shop_products
+20) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::user_can_read_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -10279,7 +10125,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/ShowShopProductsTest.php:67
 
-27) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::guest_user_can_read_shop_products
+21) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::guest_user_can_read_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -10788,7 +10634,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/ShowShopProductsTest.php:76
 
-28) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::auth_user_can_index_shop_active_providers_active_products
+22) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::auth_user_can_index_shop_active_providers_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -11297,7 +11143,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Providers/Relationships/Products/IndexShopProvidersProductsTest.php:41
 
-29) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::guest_user_can_index_shop_active_providers_active_products
+23) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::guest_user_can_index_shop_active_providers_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -11806,7 +11652,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Providers/Relationships/Products/IndexShopProvidersProductsTest.php:50
 
-30) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::auth_user_can_index_shop_active_subcategories_active_products
+24) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::auth_user_can_index_shop_active_subcategories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -12315,7 +12161,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Subcategories/Relationships/Products/IndexShopSubcategoriesProductsTest.php:41
 
-31) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::guest_user_can_index_shop_active_subcategories_active_products
+25) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::guest_user_can_index_shop_active_subcategories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -12825,4 +12671,4 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Subcategories/Relationships/Products/IndexShopSubcategoriesProductsTest.php:50
 
 [37;41mERRORS![0m
-[37;41mTests: 423[0m[37;41m, Assertions: 1988[0m[37;41m, Errors: 4[0m[37;41m, Failures: 31[0m[37;41m.[0m
+[37;41mTests: 423[0m[37;41m, Assertions: 2020[0m[37;41m, Errors: 4[0m[37;41m, Failures: 25[0m[37;41m.[0m

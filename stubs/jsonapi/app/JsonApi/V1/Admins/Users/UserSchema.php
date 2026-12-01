@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Users;
 
-use App\Models\User;
+use EQ\LaravelEcommerce\Proxies\Admin\Account;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;
@@ -10,7 +10,7 @@ use LaravelJsonApi\Eloquent\Fields\Relations\HasMany;
 use LaravelJsonApi\Eloquent\Fields\Str;
 use LaravelJsonApi\Eloquent\Filters\WhereIdIn;
 use LaravelJsonApi\Eloquent\Pagination\PagePagination;
-use LaravelJsonApi\Eloquent\Schema;
+use LaravelJsonApi\Eloquent\ProxySchema as Schema;
 
 class UserSchema extends Schema
 {
@@ -20,7 +20,7 @@ class UserSchema extends Schema
      *
      * @var string
      */
-    public static string $model = User::class;
+    public static string $model = Account::class;
 
     /**
      * Get the resource fields.
