@@ -3,13 +3,19 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
+use EQ\LaravelEcommerce\Database\Factories\PluFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
+#[UseFactory(PluFactory::class)]
 class Plu extends Model implements PluContract
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *

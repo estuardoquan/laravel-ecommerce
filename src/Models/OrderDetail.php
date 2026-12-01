@@ -2,12 +2,16 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
+use EQ\LaravelEcommerce\Database\Factories\OrderDetailFactory;
 use EQ\LaravelEcommerce\Traits\HasPlu;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[UseFactory(OrderDetailFactory::class)]
 class OrderDetail extends Model
 {
-    use HasPlu;
+    use HasFactory, HasPlu;
     /**
      * The attributes that are mass assignable.
      *

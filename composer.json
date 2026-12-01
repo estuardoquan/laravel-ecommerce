@@ -8,7 +8,8 @@
     },
     "autoload": {
         "psr-4": {
-            "EQ\\LaravelEcommerce\\": "src/"
+            "EQ\\LaravelEcommerce\\": "src/",
+            "EQ\\LaravelEcommerce\\Database\\Factories\\": "database/factories/"
         }
     },
 	"autoload-dev": {

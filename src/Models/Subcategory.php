@@ -2,10 +2,16 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
+use EQ\LaravelEcommerce\Database\Factories\SubcategoryFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[UseFactory(SubcategoryFactory::class)]
 class Subcategory extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *

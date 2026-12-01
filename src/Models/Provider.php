@@ -2,10 +2,16 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
+use EQ\LaravelEcommerce\Database\Factories\ProviderFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[UseFactory(ProviderFactory::class)]
 class Provider extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *

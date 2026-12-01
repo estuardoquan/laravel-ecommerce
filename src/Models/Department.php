@@ -2,10 +2,16 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
+use EQ\LaravelEcommerce\Database\Factories\DepartmentFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[UseFactory(DepartmentFactory::class)]
 class Department extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *

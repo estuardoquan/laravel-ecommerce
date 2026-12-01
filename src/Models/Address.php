@@ -2,11 +2,17 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
+use EQ\LaravelEcommerce\Database\Factories\AddressFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+#[UseFactory(AddressFactory::class)]
 class Address extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *

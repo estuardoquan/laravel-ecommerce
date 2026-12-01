@@ -3,13 +3,17 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Contracts\ProductVariant as ProductVariantContract;
+use EQ\LaravelEcommerce\Database\Factories\ProductVariantFactory;
 use EQ\LaravelEcommerce\Traits\HasPlu;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[UseFactory(ProductVariantFactory::class)]
 class ProductVariant extends Model implements ProductVariantContract
 {
-    use HasPlu;
+    use HasFactory, HasPlu;
 
     /**
      * The attributes that are mass assignable.

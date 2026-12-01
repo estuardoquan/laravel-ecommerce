@@ -4,10 +4,16 @@ namespace EQ\LaravelEcommerce\Models;
 
 use Carbon\Carbon;
 use DateTimeInterface;
+use EQ\LaravelEcommerce\Database\Factories\OrderFactory;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[UseFactory(OrderFactory::class)]
 class Order extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *
