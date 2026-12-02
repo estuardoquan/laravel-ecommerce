@@ -2,14 +2,14 @@
 
 namespace EQ\LaravelEcommerce\Observers;
 
-use EQ\LaravelEcommerce\Models\ProductVariant;
+use Illuminate\Database\Eloquent\Model;
 
 class ProductVariantObserver
 {
     /**
      * Handle the ProductVariant "created" event.
      */
-    public function created(ProductVariant $variant): void
+    public function created(Model $variant): void
     {
         //
     }
@@ -17,7 +17,7 @@ class ProductVariantObserver
     /**
      * Handle the ProductVariant "updated" event.
      */
-    public function updated(ProductVariant $variant): void
+    public function updated(Model $variant): void
     {
         //
     }
@@ -25,7 +25,7 @@ class ProductVariantObserver
     /**
      * Handle the ProductVariant "deleting" event.
      */
-    public function deleting(ProductVariant $variant): void
+    public function deleting(Model $variant): void
     {
         $variant->plus()->detach();
     }
@@ -33,7 +33,7 @@ class ProductVariantObserver
     /**
      * Handle the ProductVariant "deleted" event.
      */
-    public function deleted(ProductVariant $variant): void
+    public function deleted(Model $variant): void
     {
         //
     }
@@ -41,7 +41,7 @@ class ProductVariantObserver
     /**
      * Handle the ProductVariant "restored" event.
      */
-    public function restored(ProductVariant $variant): void
+    public function restored(Model $variant): void
     {
         //
     }
@@ -49,7 +49,7 @@ class ProductVariantObserver
     /**
      * Handle the ProductVariant "force deleted" event.
      */
-    public function forceDeleted(ProductVariant $variant): void
+    public function forceDeleted(Model $variant): void
     {
         //
     }

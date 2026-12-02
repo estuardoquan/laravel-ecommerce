@@ -2,14 +2,14 @@
 
 namespace EQ\LaravelEcommerce\Observers;
 
-use EQ\LaravelEcommerce\Models\Department;
+use Illuminate\Database\Eloquent\Model;
 
 class DepartmentObserver
 {
     /**
      * Handle the Department "created" event.
      */
-    public function created(Department $department): void
+    public function created(Model $department): void
     {
         //
     }
@@ -17,7 +17,7 @@ class DepartmentObserver
     /**
      * Handle the Department "updated" event.
      */
-    public function updated(Department $department): void
+    public function updated(Model $department): void
     {
         //
     }
@@ -26,7 +26,7 @@ class DepartmentObserver
     /**
      * Handle the Department "deleting" event.
      */
-    public function deleting(Department $department): void
+    public function deleting(Model $department): void
     {
         // 
     }
@@ -34,7 +34,7 @@ class DepartmentObserver
     /**
      * Handle the Department "deleted" event.
      */
-    public function deleted(Department $department): void
+    public function deleted(Model $department): void
     {
         //
     }
@@ -42,7 +42,7 @@ class DepartmentObserver
     /**
      * Handle the Department "restored" event.
      */
-    public function restored(Department $department): void
+    public function restored(Model $department): void
     {
         //
     }
@@ -50,7 +50,7 @@ class DepartmentObserver
     /**
      * Handle the Department "force deleted" event.
      */
-    public function forceDeleted(Department $department): void
+    public function forceDeleted(Model $department): void
     {
         //
     }

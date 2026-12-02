@@ -4,13 +4,16 @@ namespace EQ\LaravelEcommerce;
 
 use EQ\LaravelEcommerce\Commands\CacheResetCommand;
 use EQ\LaravelEcommerce\Commands\InitCommand;
+use EQ\LaravelEcommerce\Contracts\PaymentGateway;
 use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
 use EQ\LaravelEcommerce\Contracts\Product as ProductContract;
 use EQ\LaravelEcommerce\Contracts\ProductVariant as ProductVariantContract;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
+use InvalidArgumentException;
 use Laravel\Octane\Contracts\OperationTerminated;
 
 class EcommerceServiceProvider extends ServiceProvider
@@ -26,6 +29,8 @@ class EcommerceServiceProvider extends ServiceProvider
         // anything resolving the registrar during another provider's
         // register() phase must already get the singleton.
         $this->app->singleton(EcommerceRegistrar::class);
+
+        $this->registerPaymentGateway();
     }
 
     public function boot()
@@ -35,6 +40,10 @@ class EcommerceServiceProvider extends ServiceProvider
         $this->registerCommands();
 
         $this->registerModelBindings();
+
+        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'ecommerce');
+
+        $this->keepCardDataOutOfSession();
 
         // $this->registerOctaneListener();
     }
@@ -97,6 +106,33 @@ class EcommerceServiceProvider extends ServiceProvider
             ProductVariantContract::class,
             fn($app) => $app->make($app->config['ecommerce.models.product_variant'])
         );
+    }
+
+    protected function registerPaymentGateway(): void
+    {
+        $this->app->bind(PaymentGateway::class, function ($app) {
+            $name = $app['config']->get('ecommerce.checkout.gateway');
+            $config = $app['config']->get("ecommerce.checkout.gateways.{$name}");
+
+            if (! is_array($config) || empty($config['class'])) {
+                throw new InvalidArgumentException("Payment gateway [{$name}] is not configured in ecommerce.checkout.gateways.");
+            }
+
+            return $app->make($config['class'], ['config' => $config]);
+        });
+    }
+
+    /**
+     * A failed validation flashes the request input to the session; the card
+     * number and CVV must not be part of it.
+     */
+    protected function keepCardDataOutOfSession(): void
+    {
+        $this->callAfterResolving(ExceptionHandler::class, function ($handler) {
+            if (method_exists($handler, 'dontFlash')) {
+                $handler->dontFlash(['card_number', 'cvv']);
+            }
+        });
     }
 
     /**

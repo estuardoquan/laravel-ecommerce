@@ -2,21 +2,21 @@
 
 namespace EQ\LaravelEcommerce\Observers;
 
-use EQ\LaravelEcommerce\Models\Order;
+use Illuminate\Database\Eloquent\Model;
 
 class OrderObserver
 {
     /**
      * Handle the Order "created" event.
      */
-    public function creating(Order $order): void
+    public function creating(Model $order): void
     {
         //
     }
     /**
      * Handle the Order "created" event.
      */
-    public function created(Order $order): void
+    public function created(Model $order): void
     {
         //
     }
@@ -24,7 +24,7 @@ class OrderObserver
     /**
      * Handle the Order "updated" event.
      */
-    public function updated(Order $order): void
+    public function updated(Model $order): void
     {
         //
     }
@@ -32,7 +32,7 @@ class OrderObserver
     /**
      * Handle the Order "deleting" event.
      */
-    public function deleting(Order $order): void
+    public function deleting(Model $order): void
     {
         foreach ($order->orderDetails as $d) {
             $d->plus()->detach();
@@ -42,7 +42,7 @@ class OrderObserver
     /**
      * Handle the Order "deleted" event.
      */
-    public function deleted(Order $order): void
+    public function deleted(Model $order): void
     {
         //
     }
@@ -50,7 +50,7 @@ class OrderObserver
     /**
      * Handle the Order "restored" event.
      */
-    public function restored(Order $order): void
+    public function restored(Model $order): void
     {
         //
     }
@@ -58,7 +58,7 @@ class OrderObserver
     /**
      * Handle the Order "force deleted" event.
      */
-    public function forceDeleted(Order $order): void
+    public function forceDeleted(Model $order): void
     {
         //
     }

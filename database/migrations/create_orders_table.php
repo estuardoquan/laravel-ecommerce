@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->json('payment_method')->nullable();
+            $table->string('status')->default('pending')->index();
+            $table->string('payment_reference')->nullable();
+            $table->timestamp('paid_at')->nullable();
 
             // $table->decimal('total', 8, 2)->nullable();
 

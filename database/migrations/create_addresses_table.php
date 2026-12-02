@@ -54,7 +54,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('model_has_addresses');
         Schema::dropIfExists('addresses');
-        Schema::dropIfExists('mode_has_addresses');
     }
 };

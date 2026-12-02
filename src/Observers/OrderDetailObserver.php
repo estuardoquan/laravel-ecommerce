@@ -2,22 +2,23 @@
 
 namespace EQ\LaravelEcommerce\Observers;
 
-use EQ\LaravelEcommerce\Models\OrderDetail;
-use EQ\LaravelEcommerce\Models\Plu;
+use Illuminate\Database\Eloquent\Model;
 
 class OrderDetailObserver
 {
     /**
      * Handle the OrderDetail "created" event.
      */
-    public function creating(OrderDetail $detail): void
+    public function creating(Model $detail): void
     {
         $data_plus = request()->input('data.relationships.plus.data');
 
+        $units = $detail->units();
+
         collect($data_plus)->each(
-            function (array $plu) use ($detail) {
-                $model = Plu::find($plu['id']);
-                $model->stock = $model->stock - $detail->quantity;
+            function (array $plu) use ($units) {
+                $model = config('ecommerce.models.plu')::find($plu['id']);
+                $model->stock = $model->stock - $units;
 
                 $model->save();
             }
@@ -27,12 +28,12 @@ class OrderDetailObserver
     /**
      * Handle the OrderDetail "created" event.
      */
-    public function created(OrderDetail $detail): void {}
+    public function created(Model $detail): void {}
 
     /**
      * Handle the OrderDetail "updated" event.
      */
-    public function updated(OrderDetail $detail): void
+    public function updated(Model $detail): void
     {
         //
     }
@@ -40,7 +41,7 @@ class OrderDetailObserver
     /**
      * Handle the OrderDetail "deleting" event.
      */
-    public function deleting(OrderDetail $detail): void
+    public function deleting(Model $detail): void
     {
         $detail->plus()->detach();
     }
@@ -48,7 +49,7 @@ class OrderDetailObserver
     /**
      * Handle the OrderDetail "deleted" event.
      */
-    public function deleted(OrderDetail $detail): void
+    public function deleted(Model $detail): void
     {
         //
     }
@@ -56,7 +57,7 @@ class OrderDetailObserver
     /**
      * Handle the OrderDetail "restored" event.
      */
-    public function restored(OrderDetail $detail): void
+    public function restored(Model $detail): void
     {
         //
     }
@@ -64,7 +65,7 @@ class OrderDetailObserver
     /**
      * Handle the OrderDetail "force deleted" event.
      */
-    public function forceDeleted(OrderDetail $detail): void
+    public function forceDeleted(Model $detail): void
     {
         //
     }

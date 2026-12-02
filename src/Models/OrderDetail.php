@@ -3,6 +3,7 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Database\Factories\OrderDetailFactory;
+use EQ\LaravelEcommerce\Support\Money;
 use EQ\LaravelEcommerce\Traits\HasPlu;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -56,6 +57,27 @@ class OrderDetail extends Model
             'product_id',
             'id'
         );
+    }
+
+    /**
+     * Units taken from stock and charged: quantity times the product's multiplier.
+     */
+    public function units(): int
+    {
+        return $this->quantity * max(1, (int) ($this->product?->multiplier ?? 1));
+    }
+
+    /**
+     * Price of one unit in cents: the sum of the detail's PLU prices.
+     */
+    public function unitPriceInCents(): int
+    {
+        return $this->plus->sum(fn ($plu) => Money::toCents($plu->price));
+    }
+
+    public function totalInCents(): int
+    {
+        return $this->unitPriceInCents() * $this->units();
     }
 
     // public function user()

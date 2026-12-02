@@ -1,0 +1,46 @@
+<?php
+
+namespace EQ\LaravelEcommerce\Http\Controllers\Checkout;
+
+use EQ\LaravelEcommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
+use EQ\LaravelEcommerce\Http\Controllers\Controller;
+use EQ\LaravelEcommerce\Http\Requests\Checkout\SelectAddressRequest;
+use EQ\LaravelEcommerce\Http\Requests\Checkout\StoreAddressRequest;
+use Illuminate\Http\RedirectResponse;
+
+class AddressController extends Controller
+{
+    use ValidatesOrderState;
+
+    /**
+     * Save a new address to the customer's address book and use it for the order.
+     */
+    public function store(StoreAddressRequest $request): RedirectResponse
+    {
+        $order = $request->checkoutOrder();
+
+        $this->ensurePending($order);
+
+        $address = new (config('ecommerce.models.address'))($request->validated());
+        $address->addressable()->associate($request->user());
+        $address->save();
+
+        $order->addresses()->sync([$address->getKey()]);
+
+        return to_route('checkout.show', $order->getKey());
+    }
+
+    /**
+     * Use one of the customer's saved addresses for the order.
+     */
+    public function update(SelectAddressRequest $request): RedirectResponse
+    {
+        $order = $request->checkoutOrder();
+
+        $this->ensurePending($order);
+
+        $order->addresses()->sync([$request->validated('address_id')]);
+
+        return to_route('checkout.show', $order->getKey());
+    }
+}

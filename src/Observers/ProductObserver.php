@@ -2,14 +2,14 @@
 
 namespace EQ\LaravelEcommerce\Observers;
 
-use EQ\LaravelEcommerce\Models\Product;
+use Illuminate\Database\Eloquent\Model;
 
 class ProductObserver
 {
     /**
      * Handle the Product "created" event.
      */
-    public function created(Product $product): void
+    public function created(Model $product): void
     {
         //
     }
@@ -17,7 +17,7 @@ class ProductObserver
     /**
      * Handle the Product "updated" event.
      */
-    public function updated(Product $product): void
+    public function updated(Model $product): void
     {
         //
     }
@@ -25,7 +25,7 @@ class ProductObserver
     /**
      * Handle the Product "deleting" event.
      */
-    public function deleting(Product $product): void
+    public function deleting(Model $product): void
     {
         $product->plus()->detach();
 
@@ -37,7 +37,7 @@ class ProductObserver
     /**
      * Handle the Product "deleted" event.
      */
-    public function deleted(Product $product): void
+    public function deleted(Model $product): void
     {
         //
     }
@@ -45,7 +45,7 @@ class ProductObserver
     /**
      * Handle the Product "restored" event.
      */
-    public function restored(Product $product): void
+    public function restored(Model $product): void
     {
         //
     }
@@ -53,7 +53,7 @@ class ProductObserver
     /**
      * Handle the Product "force deleted" event.
      */
-    public function forceDeleted(Product $product): void
+    public function forceDeleted(Model $product): void
     {
         //
     }

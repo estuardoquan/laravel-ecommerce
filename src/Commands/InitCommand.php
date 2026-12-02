@@ -12,7 +12,7 @@ class InitCommand extends Command
                             {--uuid : Copy the models to app/Models with HasUuids and use UUID keys in the published migrations}
                             {--composer=global : Absolute path to the Composer binary which should be used to install packages}';
 
-    protected $description = 'Install spatie/laravel-permission and laravel-json-api/laravel, and publish the ecommerce, permission and JSON:API files';
+    protected $description = 'Install spatie/laravel-permission and laravel-json-api/laravel, and publish the ecommerce, permission, JSON:API and checkout files';
 
     public function handle(): int
     {
@@ -40,6 +40,8 @@ class InitCommand extends Command
 
         $this->installJsonApi();
 
+        $this->installCheckout();
+
         if ($this->option('uuid')) {
             if (! $this->configureUuid()) {
                 return self::FAILURE;
@@ -48,7 +50,7 @@ class InitCommand extends Command
             $this->configurePermissionModels('EQ\LaravelEcommerce\Models');
         }
 
-        $this->components->info('Ecommerce initialized.');
+        $this->components->info('Ecommerce initialized. Run npm install and npm run build for the checkout pages.');
 
         return self::SUCCESS;
     }
@@ -119,8 +121,57 @@ class InitCommand extends Command
 
     protected function installJsonApi(): void
     {
-        $stubs = realpath(__DIR__ . '/../../stubs/jsonapi');
+        $this->copyStubs(realpath(__DIR__ . '/../../stubs/jsonapi'));
 
+        if (! file_exists(base_path('routes/api.php'))) {
+            $this->components->warn('routes/api.php not found; routes/jsonapi.php is not required.');
+
+            return;
+        }
+
+        $api = file_get_contents(base_path('routes/api.php'));
+
+        if (! str_contains($api, "require __DIR__.'/jsonapi.php';")) {
+            file_put_contents(base_path('routes/api.php'), rtrim($api) . PHP_EOL . PHP_EOL . "require __DIR__.'/jsonapi.php';" . PHP_EOL);
+        }
+    }
+
+    /**
+     * Checkout pages, components and routes. The pages use the Inertia, Vue
+     * and shadcn-vue setup written by laravel-auth:install vue --typescript.
+     */
+    protected function installCheckout(): void
+    {
+        $this->copyStubs(realpath(__DIR__ . '/../../stubs/checkout'));
+
+        $web = base_path('routes/web.php');
+
+        if (! file_exists($web)) {
+            $this->components->warn('routes/web.php not found; routes/checkout.php is not required.');
+        } else {
+            $routes = file_get_contents($web);
+
+            if (! str_contains($routes, "require __DIR__.'/checkout.php';")) {
+                file_put_contents($web, rtrim($routes) . PHP_EOL . PHP_EOL . "require __DIR__.'/checkout.php';" . PHP_EOL);
+            }
+        }
+
+        $this->addNodePackages([
+            '@googlemaps/js-api-loader' => '^2.1.3',
+            '@types/google.maps' => '^3.67.0',
+            'vue3-google-map' => '^0.27.2',
+        ]);
+
+        if (! file_exists(base_path('components.json'))) {
+            $this->components->warn('components.json not found; the checkout pages need laravel-auth:install vue --typescript.');
+        }
+    }
+
+    /**
+     * Copy every file under $stubs to the same path in the application; existing files are skipped.
+     */
+    protected function copyStubs(string $stubs): void
+    {
         foreach ($this->filesIn($stubs) as $source) {
             $relative = substr($source, strlen($stubs) + 1);
             $target = base_path($relative);
@@ -135,18 +186,32 @@ class InitCommand extends Command
 
             copy($source, $target);
         }
+    }
 
-        if (! file_exists(base_path('routes/api.php'))) {
-            $this->components->warn('routes/api.php not found; routes/jsonapi.php is not required.');
+    /**
+     * Add packages to devDependencies in package.json. Packages already listed
+     * in dependencies or devDependencies keep their version.
+     *
+     * @param  array<string, string>  $packages
+     */
+    protected function addNodePackages(array $packages): void
+    {
+        $path = base_path('package.json');
+
+        if (! file_exists($path)) {
+            $this->components->warn('package.json not found; ' . implode(', ', array_keys($packages)) . ' not added.');
 
             return;
         }
 
-        $api = file_get_contents(base_path('routes/api.php'));
+        $json = json_decode(file_get_contents($path), true);
+        $existing = ($json['dependencies'] ?? []) + ($json['devDependencies'] ?? []);
 
-        if (! str_contains($api, "require __DIR__.'/jsonapi.php';")) {
-            file_put_contents(base_path('routes/api.php'), rtrim($api) . PHP_EOL . PHP_EOL . "require __DIR__.'/jsonapi.php';" . PHP_EOL);
-        }
+        $json['devDependencies'] = ($json['devDependencies'] ?? []) + array_diff_key($packages, $existing);
+
+        ksort($json['devDependencies']);
+
+        file_put_contents($path, json_encode($json, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . PHP_EOL);
     }
 
     protected function filesIn(string $directory): array

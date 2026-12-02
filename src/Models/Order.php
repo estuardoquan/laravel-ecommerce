@@ -2,9 +2,10 @@
 
 namespace EQ\LaravelEcommerce\Models;
 
-use Carbon\Carbon;
-use DateTimeInterface;
 use EQ\LaravelEcommerce\Database\Factories\OrderFactory;
+use EQ\LaravelEcommerce\Enums\OrderStatus;
+use EQ\LaravelEcommerce\Support\Money;
+use EQ\LaravelEcommerce\Traits\HasAddreses;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,16 @@ use Illuminate\Database\Eloquent\Model;
 #[UseFactory(OrderFactory::class)]
 class Order extends Model
 {
-    use HasFactory;
+    use HasAddreses, HasFactory;
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'status' => 'pending',
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -39,17 +49,10 @@ class Order extends Model
     {
         return [
             'payment_method' => 'json',
+            'status' => OrderStatus::class,
+            'paid_at' => 'datetime',
             'created_at' => 'datetime',
         ];
-    }
-
-    /**
-     * Prepare a date for array / JSON serialization.
-     */
-    protected function serializeDate(DateTimeInterface $date): string
-    {
-        return Carbon::createFromTimestamp($date->getTimestamp())->diffForHumans();
-        // return $date->format('Y-m-d');
     }
 
     public function user()
@@ -70,15 +73,26 @@ class Order extends Model
         );
     }
 
-    public function total()
+    public function isPaid(): bool
     {
-        $t = 0;
+        return $this->status === OrderStatus::Paid;
+    }
 
-        foreach ($this->orderDetails->load(['plus']) as $i => $detail) {
-            foreach ($detail->plus as $j => $plu) {
-                $t += $plu->price;
-            }
-        }
-        return $t;
+    /**
+     * Order total in cents: the sum of every detail's total.
+     */
+    public function totalInCents(): int
+    {
+        return $this->orderDetails
+            ->loadMissing(['plus', 'product'])
+            ->sum(fn ($detail) => $detail->totalInCents());
+    }
+
+    /**
+     * Order total as a decimal string, e.g. "1234.50".
+     */
+    public function total(): string
+    {
+        return Money::format($this->totalInCents());
     }
 }
