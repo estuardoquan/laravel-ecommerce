@@ -4,13 +4,16 @@ namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Database\Factories\OrderFactory;
 use EQ\LaravelEcommerce\Enums\OrderStatus;
+use EQ\LaravelEcommerce\Policies\OrderPolicy;
 use EQ\LaravelEcommerce\Support\Money;
 use EQ\LaravelEcommerce\Traits\HasAddreses;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[UseFactory(OrderFactory::class)]
+#[UsePolicy(OrderPolicy::class)]
 class Order extends Model
 {
     use HasAddreses, HasFactory;

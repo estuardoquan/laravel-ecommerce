@@ -3,11 +3,14 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Database\Factories\DepartmentFactory;
+use EQ\LaravelEcommerce\Policies\DepartmentPolicy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[UseFactory(DepartmentFactory::class)]
+#[UsePolicy(DepartmentPolicy::class)]
 class Department extends Model
 {
     use HasFactory;

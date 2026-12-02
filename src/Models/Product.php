@@ -4,15 +4,18 @@ namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Contracts\Product as ProductContract;
 use EQ\LaravelEcommerce\Database\Factories\ProductFactory;
+use EQ\LaravelEcommerce\Policies\ProductPolicy;
 use EQ\LaravelEcommerce\Traits\HasPlu;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[UseFactory(ProductFactory::class)]
+#[UsePolicy(ProductPolicy::class)]
 class Product extends Model implements ProductContract
 {
     use HasFactory, HasPlu;

@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\Policies;
 
-use EQ\LaravelEcommerce\Models\OrderDetail;
+use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
@@ -31,7 +31,7 @@ class OrderDetailPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, OrderDetail $order_detail): bool
+    public function view(User $user, Model $order_detail): bool
     {
         return false;
     }
@@ -47,7 +47,7 @@ class OrderDetailPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, OrderDetail $order_detail): bool
+    public function update(User $user, Model $order_detail): bool
     {
         return false;
     }
@@ -55,7 +55,7 @@ class OrderDetailPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, OrderDetail $order_detail): bool
+    public function delete(User $user, Model $order_detail): bool
     {
         return false;
     }
@@ -63,7 +63,7 @@ class OrderDetailPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, OrderDetail $order_detail): bool
+    public function restore(User $user, Model $order_detail): bool
     {
         return false;
     }
@@ -71,7 +71,7 @@ class OrderDetailPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, OrderDetail $order_detail): bool
+    public function forceDelete(User $user, Model $order_detail): bool
     {
         return false;
     }

@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\Policies;
 
-use EQ\LaravelEcommerce\Models\Product;
+use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use LaravelJsonApi\Core\Store\LazyRelation;
@@ -32,7 +32,7 @@ class ProductPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Product $product): bool
+    public function view(User $user, Model $product): bool
     {
         return false;
     }
@@ -48,7 +48,7 @@ class ProductPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Product $product): bool
+    public function update(User $user, Model $product): bool
     {
         return false;
     }
@@ -56,7 +56,7 @@ class ProductPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Product $product): bool
+    public function delete(User $user, Model $product): bool
     {
         return false;
     }
@@ -64,7 +64,7 @@ class ProductPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, Product $product): bool
+    public function restore(User $user, Model $product): bool
     {
         return false;
     }
@@ -72,7 +72,7 @@ class ProductPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, Product $product): bool
+    public function forceDelete(User $user, Model $product): bool
     {
         return false;
     }
@@ -81,7 +81,7 @@ class ProductPolicy
     /**
      * Determine whether the user can view the model's category relationship.
      */
-    public function viewCategory(User $user, Product $product): bool
+    public function viewCategory(User $user, Model $product): bool
     {
         return false;
     }
@@ -91,7 +91,7 @@ class ProductPolicy
      */
     public function updateCategory(
         User $user,
-        Product $product,
+        Model $product,
         LazyRelation $relation
     ): bool {
         return false;
@@ -100,7 +100,7 @@ class ProductPolicy
     /**
      * Determine whether the user can view the model's plus relationship.
      */
-    public function viewPlus(User $user, Product $product): bool
+    public function viewPlus(User $user, Model $product): bool
     {
         return false;
     }
@@ -110,7 +110,7 @@ class ProductPolicy
      */
     public function attachPlus(
         User $user,
-        Product $product,
+        Model $product,
         LazyRelation $relation
     ): bool {
         return false;
@@ -121,7 +121,7 @@ class ProductPolicy
      */
     public function detachPlus(
         User $user,
-        Product $product,
+        Model $product,
         LazyRelation $relation
     ): bool {
         return false;
@@ -132,7 +132,7 @@ class ProductPolicy
      */
     public function updatePlus(
         User $user,
-        Product $product,
+        Model $product,
         LazyRelation $relation
     ): bool {
         return false;
@@ -141,7 +141,7 @@ class ProductPolicy
     /**
      * Determine whether the user can view the model's variants relationship.
      */
-    public function viewVariants(User $user, Product $product): bool
+    public function viewVariants(User $user, Model $product): bool
     {
         return false;
     }

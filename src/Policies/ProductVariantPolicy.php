@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\Policies;
 
-use EQ\LaravelEcommerce\Models\ProductVariant;
+use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use LaravelJsonApi\Core\Store\LazyRelation;
@@ -32,7 +32,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can view the models product relationship.
      */
-    public function viewProduct(User $user, ProductVariant $variant): bool
+    public function viewProduct(User $user, Model $variant): bool
     {
         return false;
     }
@@ -40,7 +40,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can view the models product relationship.
      */
-    public function viewPlus(User $user, ProductVariant $variant): bool
+    public function viewPlus(User $user, Model $variant): bool
     {
         return false;
     }
@@ -48,7 +48,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, ProductVariant $variant): bool
+    public function view(User $user, Model $variant): bool
     {
         return false;
     }
@@ -64,7 +64,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, ProductVariant $variant): bool
+    public function update(User $user, Model $variant): bool
     {
         return false;
     }
@@ -72,7 +72,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, ProductVariant $variant): bool
+    public function delete(User $user, Model $variant): bool
     {
         return false;
     }
@@ -80,7 +80,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, ProductVariant $variant): bool
+    public function restore(User $user, Model $variant): bool
     {
         return false;
     }
@@ -88,7 +88,7 @@ class ProductVariantPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, ProductVariant $variant): bool
+    public function forceDelete(User $user, Model $variant): bool
     {
         return false;
     }
@@ -98,7 +98,7 @@ class ProductVariantPolicy
      */
     public function attachPlus(
         User $user,
-        ProductVariant $variant,
+        Model $variant,
         LazyRelation $relation
     ): bool {
         return false;
@@ -109,7 +109,7 @@ class ProductVariantPolicy
      */
     public function detachPlus(
         User $user,
-        ProductVariant $variant,
+        Model $variant,
         LazyRelation $relation
     ): bool {
         return false;
@@ -120,7 +120,7 @@ class ProductVariantPolicy
      */
     public function updatePlus(
         User $user,
-        ProductVariant $variant,
+        Model $variant,
         LazyRelation $relation
     ): bool {
         return false;

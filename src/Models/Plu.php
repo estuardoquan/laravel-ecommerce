@@ -4,14 +4,17 @@ namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
 use EQ\LaravelEcommerce\Database\Factories\PluFactory;
+use EQ\LaravelEcommerce\Policies\PluPolicy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 #[UseFactory(PluFactory::class)]
+#[UsePolicy(PluPolicy::class)]
 class Plu extends Model implements PluContract
 {
     use HasFactory;

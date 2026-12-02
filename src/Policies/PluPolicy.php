@@ -2,7 +2,7 @@
 
 namespace EQ\LaravelEcommerce\Policies;
 
-use EQ\LaravelEcommerce\Models\Plu;
+use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 use LaravelJsonApi\Core\Store\LazyRelation;
@@ -32,7 +32,7 @@ class PluPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Plu $plu): bool
+    public function view(User $user, Model $plu): bool
     {
         return false;
     }
@@ -48,7 +48,7 @@ class PluPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Plu $plu): bool
+    public function update(User $user, Model $plu): bool
     {
         return false;
     }
@@ -56,7 +56,7 @@ class PluPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Plu $plu): bool
+    public function delete(User $user, Model $plu): bool
     {
         return false;
     }
@@ -64,7 +64,7 @@ class PluPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, Plu $plu): bool
+    public function restore(User $user, Model $plu): bool
     {
         return false;
     }
@@ -72,7 +72,7 @@ class PluPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, Plu $plu): bool
+    public function forceDelete(User $user, Model $plu): bool
     {
         return false;
     }
@@ -80,7 +80,7 @@ class PluPolicy
     /**
      * Determine whether the user can view the model's order details relationship.
      */
-    public function viewOrderDetails(User $user, Plu $plu): bool
+    public function viewOrderDetails(User $user, Model $plu): bool
     {
         return false;
     }
@@ -88,7 +88,7 @@ class PluPolicy
     /**
      * Determine whether the user can view the model's products relationship.
      */
-    public function viewProducts(User $user, Plu $plu): bool
+    public function viewProducts(User $user, Model $plu): bool
     {
         return false;
     }
@@ -98,7 +98,7 @@ class PluPolicy
      */
     public function attachProducts(
         User $user,
-        Plu $plu,
+        Model $plu,
         LazyRelation $relation
     ): bool {
         return false;
@@ -109,7 +109,7 @@ class PluPolicy
      */
     public function detachProducts(
         User $user,
-        Plu $plu,
+        Model $plu,
         LazyRelation $relation
     ): bool {
         return false;
@@ -120,7 +120,7 @@ class PluPolicy
      */
     public function updateProducts(
         User $user,
-        Plu $plu,
+        Model $plu,
         LazyRelation $relation
     ): bool {
         return false;
@@ -129,7 +129,7 @@ class PluPolicy
     /**
      * Determine whether the user can view the model's product-variants relationship.
      */
-    public function viewProductVariants(User $user, Plu $plu): bool
+    public function viewProductVariants(User $user, Model $plu): bool
     {
         return false;
     }

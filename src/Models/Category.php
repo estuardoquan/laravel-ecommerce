@@ -3,11 +3,14 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Database\Factories\CategoryFactory;
+use EQ\LaravelEcommerce\Policies\CategoryPolicy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[UseFactory(CategoryFactory::class)]
+#[UsePolicy(CategoryPolicy::class)]
 class Category extends Model
 {
     use HasFactory;

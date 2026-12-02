@@ -3,13 +3,16 @@
 namespace EQ\LaravelEcommerce\Models;
 
 use EQ\LaravelEcommerce\Database\Factories\OrderDetailFactory;
+use EQ\LaravelEcommerce\Policies\OrderDetailPolicy;
 use EQ\LaravelEcommerce\Support\Money;
 use EQ\LaravelEcommerce\Traits\HasPlu;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[UseFactory(OrderDetailFactory::class)]
+#[UsePolicy(OrderDetailPolicy::class)]
 class OrderDetail extends Model
 {
     use HasFactory, HasPlu;
