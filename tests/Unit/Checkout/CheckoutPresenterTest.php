@@ -33,7 +33,7 @@ class CheckoutPresenterTest extends CheckoutTestCase
         $this->assertSame(6, $line['units']);
         $this->assertSame('15.50', $line['unit_price']);
         $this->assertSame('93.00', $line['total']);
-        $this->assertSame(['10.00', '5.50'], collect($line['plus'])->pluck('price')->sort()->values()->all());
+        $this->assertSame(['5.50', '10.00'], collect($line['plus'])->pluck('price')->sort()->values()->all());
     }
 
     #[Test]

@@ -12,7 +12,9 @@ use Inertia\ServiceProvider as InertiaServiceProvider;
 
 /**
  * Package test case with the checkout routes (stubs/checkout/routes/checkout.php
- * under the "web" middleware group), Inertia, and a root view.
+ * under the "web" middleware group), a "login" route standing in for the one
+ * laravel-auth installs (guests are redirected to route('login')), Inertia,
+ * and a root view.
  */
 abstract class CheckoutTestCase extends TestCase
 {
@@ -41,6 +43,8 @@ abstract class CheckoutTestCase extends TestCase
 
     protected function defineWebRoutes($router): void
     {
+        $router->get('login', fn () => 'login')->name('login');
+
         $router->group([], __DIR__ . '/../stubs/checkout/routes/checkout.php');
     }
 

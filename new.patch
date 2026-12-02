@@ -1,0 +1,63 @@
+diff --git a/tests/CheckoutTestCase.php b/tests/CheckoutTestCase.php
+index 830876e..245ac6e 100644
+--- a/tests/CheckoutTestCase.php
++++ b/tests/CheckoutTestCase.php
+@@ -12,7 +12,9 @@ use Inertia\ServiceProvider as InertiaServiceProvider;
+ 
+ /**
+  * Package test case with the checkout routes (stubs/checkout/routes/checkout.php
+- * under the "web" middleware group), Inertia, and a root view.
++ * under the "web" middleware group), a "login" route standing in for the one
++ * laravel-auth installs (guests are redirected to route('login')), Inertia,
++ * and a root view.
+  */
+ abstract class CheckoutTestCase extends TestCase
+ {
+@@ -41,6 +43,8 @@ abstract class CheckoutTestCase extends TestCase
+ 
+     protected function defineWebRoutes($router): void
+     {
++        $router->get('login', fn () => 'login')->name('login');
++
+         $router->group([], __DIR__ . '/../stubs/checkout/routes/checkout.php');
+     }
+ 
+diff --git a/tests/Feature/Checkout/FakeAuthenticationTest.php b/tests/Feature/Checkout/FakeAuthenticationTest.php
+index b420abf..da026b5 100644
+--- a/tests/Feature/Checkout/FakeAuthenticationTest.php
++++ b/tests/Feature/Checkout/FakeAuthenticationTest.php
+@@ -47,7 +47,7 @@ class FakeAuthenticationTest extends CheckoutTestCase
+     {
+         $order = $this->orderFor(User::factory()->create());
+ 
+-        $this->get(route('checkout.fake-authentication', $order))->assertUnauthorized();
++        $this->get(route('checkout.fake-authentication', $order))->assertRedirect(route('login'));
+     }
+ 
+     #[Test]
+diff --git a/tests/Feature/Checkout/ShowCheckoutTest.php b/tests/Feature/Checkout/ShowCheckoutTest.php
+index 81ec7bd..d353efa 100644
+--- a/tests/Feature/Checkout/ShowCheckoutTest.php
++++ b/tests/Feature/Checkout/ShowCheckoutTest.php
+@@ -14,7 +14,7 @@ class ShowCheckoutTest extends CheckoutTestCase
+     {
+         $order = $this->orderFor(User::factory()->create());
+ 
+-        $this->get(route('checkout.show', $order))->assertUnauthorized();
++        $this->get(route('checkout.show', $order))->assertRedirect(route('login'));
+     }
+ 
+     #[Test]
+diff --git a/tests/Unit/Checkout/CheckoutPresenterTest.php b/tests/Unit/Checkout/CheckoutPresenterTest.php
+index 739ebff..86a656c 100644
+--- a/tests/Unit/Checkout/CheckoutPresenterTest.php
++++ b/tests/Unit/Checkout/CheckoutPresenterTest.php
+@@ -33,7 +33,7 @@ class CheckoutPresenterTest extends CheckoutTestCase
+         $this->assertSame(6, $line['units']);
+         $this->assertSame('15.50', $line['unit_price']);
+         $this->assertSame('93.00', $line['total']);
+-        $this->assertSame(['10.00', '5.50'], collect($line['plus'])->pluck('price')->sort()->values()->all());
++        $this->assertSame(['5.50', '10.00'], collect($line['plus'])->pluck('price')->sort()->values()->all());
+     }
+ 
+     #[Test]

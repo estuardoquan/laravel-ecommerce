@@ -47,7 +47,7 @@ class FakeAuthenticationTest extends CheckoutTestCase
     {
         $order = $this->orderFor(User::factory()->create());
 
-        $this->get(route('checkout.fake-authentication', $order))->assertUnauthorized();
+        $this->get(route('checkout.fake-authentication', $order))->assertRedirect(route('login'));
     }
 
     #[Test]

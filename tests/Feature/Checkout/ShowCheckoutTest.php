@@ -14,7 +14,7 @@ class ShowCheckoutTest extends CheckoutTestCase
     {
         $order = $this->orderFor(User::factory()->create());
 
-        $this->get(route('checkout.show', $order))->assertUnauthorized();
+        $this->get(route('checkout.show', $order))->assertRedirect(route('login'));
     }
 
     #[Test]
