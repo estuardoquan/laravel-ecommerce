@@ -51,24 +51,11 @@ return [
         'model_morph_key' => 'model_id',
     ],
 
-    /*
-     * Events will fire when a geolocation is assigned/unassigned:
-     * \EQ\Geolocation\Events\GeolocationAttached
-     * \EQ\Geolocation\Events\GeolocationDetached
-     *
-     * To enable, set to true, and then create listeners to watch these events.
-     */
-
     'events_enabled' => false,
 
     /* Cache-specific settings */
 
     'cache' => [
-
-        /*
-         * By default all geolocations are cached for 24 hours to speed up performance.
-         * When geolocations are updated the cache is flushed automatically.
-         */
 
         'expiration_time' => \DateInterval::createFromDateString('24 hours'),
 
@@ -77,12 +64,6 @@ return [
          */
 
         'key' => 'eq.ecommerce.cache',
-
-        /*
-         * You may optionally indicate a specific cache driver to use for geolocation caching
-         * using any of the `store` drivers listed in the cache.php config
-         * file. Using 'default' here means to use the `default` set in cache.php.
-         */
 
         'store' => 'default',
     ],
