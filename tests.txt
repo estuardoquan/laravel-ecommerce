@@ -3,9 +3,9 @@ PHPUnit 13.4.8 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.6.0
 Configuration: /var/www/html/phpunit.xml
 
-[41;37mF[0m..............................................................  63 / 595 ( 10%)
+...............................................................  63 / 595 ( 10%)
 ............................................................... 126 / 595 ( 21%)
-[41;37mF[0m.......[41;37mF[0m...................................................... 189 / 595 ( 31%)
+............................................................... 189 / 595 ( 31%)
 ............................................................... 252 / 595 ( 42%)
 ............................................................... 315 / 595 ( 52%)
 ............................................................... 378 / 595 ( 63%)
@@ -14,7 +14,7 @@ Configuration: /var/www/html/phpunit.xml
 ....................[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m..............[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m.........[31;1mE[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m...... 567 / 595 ( 95%)
 [41;37mF[0m[41;37mF[0m....[41;37mF[0m[41;37mF[0m........[41;37mF[0m[41;37mF[0m..........                                    595 / 595 (100%)
 
-Time: 00:38.517, Memory: 107.50 MB
+Time: 00:37.872, Memory: 105.50 MB
 
 There was 1 error:
 
@@ -78,201 +78,9 @@ Error: Call to a member function pluck() on null
 
 --
 
-There were 26 failures:
+There were 23 failures:
 
-1) EQ\LaravelEcommerce\Tests\Unit\Checkout\CheckoutPresenterTest::presents_the_order_with_server_computed_totals
-Failed asserting that two arrays are identical.
---- Expected
-+++ Actual
-@@ @@
- Array &0 [
--    0 => '10.00',
--    1 => '5.50',
-+    0 => '5.50',
-+    1 => '10.00',
- ]
-
-/var/www/html/tests/Unit/Checkout/CheckoutPresenterTest.php:36
-
-2) EQ\LaravelEcommerce\Tests\Feature\Checkout\FakeAuthenticationTest::guests_are_rejected
-Expected response status code [401] but received 500.
-Failed asserting that 500 is identical to 401.
-
-The following exception occurred during the last request:
-
-Symfony\Component\Routing\Exception\RouteNotFoundException: Route [login] not defined. in /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:554
-Stack trace:
-#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(870): Illuminate\Routing\UrlGenerator->route('login', Array, true)
-#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php(262): route('login')
-#2 [internal function]: Illuminate\Foundation\Configuration\ApplicationBuilder->{closure:{closure:Illuminate\Foundation\Configuration\ApplicationBuilder::withMiddleware():260}:262}(Object(Illuminate\Http\Request))
-#3 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(117): call_user_func(Object(Closure), Object(Illuminate\Http\Request))
-#4 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(104): Illuminate\Auth\Middleware\Authenticate->redirectTo(Object(Illuminate\Http\Request))
-#5 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(87): Illuminate\Auth\Middleware\Authenticate->unauthenticated(Object(Illuminate\Http\Request), Array)
-#6 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(61): Illuminate\Auth\Middleware\Authenticate->authenticate(Object(Illuminate\Http\Request), Array)
-#7 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
-#8 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#9 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
-#10 /var/www/html/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#11 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
-#12 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#13 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
-#14 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
-#15 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#16 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
-#17 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#18 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
-#19 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#20 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\Pipeline\Pipeline->then(Object(Closure))
-#21 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
-#22 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
-#23 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
-#24 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
-#25 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
-#26 /var/www/html/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureGetOnRedirect.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
-#27 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Inertia\Middleware\EnsureGetOnRedirect->handle(Object(Illuminate\Http\Request), Object(Closure))
-#28 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#29 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
-#30 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
-#31 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#32 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
-#33 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
-#34 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#35 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
-#36 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#37 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
-#38 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#39 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
-#40 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#41 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
-#42 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#43 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
-#44 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#45 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
-#46 /var/www/html/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureDeferredCallbacksRun.php(21): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#47 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Inertia\Middleware\EnsureDeferredCallbacksRun->handle(Object(Illuminate\Http\Request), Object(Closure))
-#48 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#49 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
-#50 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
-#51 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
-#52 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Orchestra\Testbench\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
-#53 /var/www/html/tests/Feature/Checkout/FakeAuthenticationTest.php(50): Orchestra\Testbench\TestCase->get('http://localhos...')
-#54 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): EQ\LaravelEcommerce\Tests\Feature\Checkout\FakeAuthenticationTest->guests_are_rejected()
-#55 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod('guests_are_reje...', Array)
-#56 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
-#57 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
-#58 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess(Object(EQ\LaravelEcommerce\Tests\Feature\Checkout\FakeAuthenticationTest))
-#59 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run(Object(EQ\LaravelEcommerce\Tests\Feature\Checkout\FakeAuthenticationTest))
-#60 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
-#61 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#62 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#63 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#64 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#65 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#66 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
-#67 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\TestRunHistory\DefaultTestRunHistory), Object(PHPUnit\Framework\TestSuite))
-#68 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
-#69 /var/www/html/vendor/bin/phpunit(122): include('/var/www/html/v...')
-#70 {main}
-
-----------------------------------------------------------------------------------
-
-Route [login] not defined.
-
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:46
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:183
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:121
-/var/www/html/tests/Feature/Checkout/FakeAuthenticationTest.php:50
-
-3) EQ\LaravelEcommerce\Tests\Feature\Checkout\ShowCheckoutTest::guests_are_rejected
-Expected response status code [401] but received 500.
-Failed asserting that 500 is identical to 401.
-
-The following exception occurred during the last request:
-
-Symfony\Component\Routing\Exception\RouteNotFoundException: Route [login] not defined. in /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:554
-Stack trace:
-#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(870): Illuminate\Routing\UrlGenerator->route('login', Array, true)
-#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php(262): route('login')
-#2 [internal function]: Illuminate\Foundation\Configuration\ApplicationBuilder->{closure:{closure:Illuminate\Foundation\Configuration\ApplicationBuilder::withMiddleware():260}:262}(Object(Illuminate\Http\Request))
-#3 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(117): call_user_func(Object(Closure), Object(Illuminate\Http\Request))
-#4 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(104): Illuminate\Auth\Middleware\Authenticate->redirectTo(Object(Illuminate\Http\Request))
-#5 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(87): Illuminate\Auth\Middleware\Authenticate->unauthenticated(Object(Illuminate\Http\Request), Array)
-#6 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(61): Illuminate\Auth\Middleware\Authenticate->authenticate(Object(Illuminate\Http\Request), Array)
-#7 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
-#8 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#9 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
-#10 /var/www/html/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#11 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
-#12 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#13 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
-#14 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
-#15 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#16 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
-#17 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#18 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
-#19 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#20 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\Pipeline\Pipeline->then(Object(Closure))
-#21 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
-#22 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
-#23 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
-#24 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
-#25 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
-#26 /var/www/html/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureGetOnRedirect.php(19): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
-#27 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Inertia\Middleware\EnsureGetOnRedirect->handle(Object(Illuminate\Http\Request), Object(Closure))
-#28 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#29 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
-#30 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
-#31 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#32 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
-#33 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
-#34 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#35 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
-#36 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#37 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
-#38 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#39 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
-#40 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#41 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
-#42 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#43 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
-#44 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#45 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
-#46 /var/www/html/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureDeferredCallbacksRun.php(21): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#47 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Inertia\Middleware\EnsureDeferredCallbacksRun->handle(Object(Illuminate\Http\Request), Object(Closure))
-#48 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
-#49 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
-#50 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
-#51 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
-#52 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Orchestra\Testbench\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
-#53 /var/www/html/tests/Feature/Checkout/ShowCheckoutTest.php(17): Orchestra\Testbench\TestCase->get('http://localhos...')
-#54 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1137): EQ\LaravelEcommerce\Tests\Feature\Checkout\ShowCheckoutTest->guests_are_rejected()
-#55 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1495): PHPUnit\Framework\TestCase->invokeTestMethod('guests_are_reje...', Array)
-#56 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(399): PHPUnit\Framework\TestCase->runTest()
-#57 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(161): PHPUnit\Framework\TestCase->runLifecycle()
-#58 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(88): PHPUnit\Framework\TestRunner\TestRunner->runInProcess(Object(EQ\LaravelEcommerce\Tests\Feature\Checkout\ShowCheckoutTest))
-#59 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(290): PHPUnit\Framework\TestRunner\TestRunner->run(Object(EQ\LaravelEcommerce\Tests\Feature\Checkout\ShowCheckoutTest))
-#60 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestCase->run()
-#61 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#62 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#63 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#64 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(654): PHPUnit\Framework\TestSuite->run()
-#65 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(430): PHPUnit\Framework\TestSuite->runTests(NULL, Object(PHPUnit\Event\DispatchingEmitter))
-#66 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(72): PHPUnit\Framework\TestSuite->run()
-#67 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(283): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\TestRunHistory\DefaultTestRunHistory), Object(PHPUnit\Framework\TestSuite))
-#68 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run(Array)
-#69 /var/www/html/vendor/bin/phpunit(122): include('/var/www/html/v...')
-#70 {main}
-
-----------------------------------------------------------------------------------
-
-Route [login] not defined.
-
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:46
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:183
-/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:121
-/var/www/html/tests/Feature/Checkout/ShowCheckoutTest.php:17
-
-4) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::auth_user_can_index_shop_active_categories_active_products
+1) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::auth_user_can_index_shop_active_categories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -781,7 +589,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Categories/Relationships/Products/IndexShopCategoriesProductsTest.php:41
 
-5) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::guest_user_can_index_shop_active_categories_active_products
+2) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Categories\Relationships\Products\IndexShopCategoriesProductsTest::guest_user_can_index_shop_active_categories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -1290,7 +1098,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Categories/Relationships/Products/IndexShopCategoriesProductsTest.php:50
 
-6) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::auth_user_can_index_shop_active_departments_active_products
+3) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::auth_user_can_index_shop_active_departments_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -1799,7 +1607,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Departments/Relationships/Products/IndexShopDepartmentsProductsTest.php:46
 
-7) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::guest_user_can_index_shop_active_departments_active_products
+4) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Departments\Relationships\Products\IndexShopDepartmentsProductsTest::guest_user_can_index_shop_active_departments_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -2308,7 +2116,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Departments/Relationships/Products/IndexShopDepartmentsProductsTest.php:55
 
-8) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_update_shop_order_details
+5) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_update_shop_order_details
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -3013,7 +2821,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:53
 
-9) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_order
+6) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_order
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -3718,7 +3526,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:80
 
-10) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_product
+7) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_product
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -4423,7 +4231,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:108
 
-11) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_plus
+8) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\OrderDetails\UpdateShopOrderDetailTest::auth_user_can_not_update_shop_order_details_plus
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -5128,7 +4936,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/OrderDetails/UpdateShopOrderDetailTest.php:139
 
-12) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::auth_user_can_index_active_shop_products
+9) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::auth_user_can_index_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -5637,7 +5445,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/IndexShopProductsTest.php:47
 
-13) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::guest_user_can_index_active_shop_products
+10) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\IndexShopProductsTest::guest_user_can_index_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -6146,7 +5954,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/IndexShopProductsTest.php:56
 
-14) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::auth_user_can_include_category_in_shop_products_index
+11) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::auth_user_can_include_category_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -6655,7 +6463,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryIndexTest.php:40
 
-15) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::guest_user_can_include_category_in_shop_products_index
+12) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryIndexTest::guest_user_can_include_category_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -7164,7 +6972,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryIndexTest.php:51
 
-16) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::auth_user_can_include_category_in_shop_products_show
+13) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::auth_user_can_include_category_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -7673,7 +7481,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryShowTest.php:40
 
-17) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::guest_user_can_include_category_in_shop_products_show
+14) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Categories\Includes\IncludeShopProductsCategoryShowTest::guest_user_can_include_category_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -8182,7 +7990,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Categories/Includes/IncludeShopProductsCategoryShowTest.php:51
 
-18) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsIndexTest::guest_user_can_include_variants_in_shop_products_index
+15) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsIndexTest::guest_user_can_include_variants_in_shop_products_index
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -8691,7 +8499,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsIndexTest.php:53
 
-19) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::auth_user_can_include_variants_in_shop_products_show
+16) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::auth_user_can_include_variants_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -9200,7 +9008,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsShowTest.php:40
 
-20) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::guest_user_can_include_variants_in_shop_products_show
+17) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Variants\Includes\IncludeShopProductsVariantsShowTest::guest_user_can_include_variants_in_shop_products_show
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -9709,7 +9517,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/Relationships/Variants/Includes/IncludeShopProductsVariantsShowTest.php:51
 
-21) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::user_can_read_active_shop_products
+18) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::user_can_read_active_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -10218,7 +10026,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/ShowShopProductsTest.php:67
 
-22) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::guest_user_can_read_shop_products
+19) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\ShowShopProductsTest::guest_user_can_read_shop_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -10727,7 +10535,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:110
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Products/ShowShopProductsTest.php:76
 
-23) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::auth_user_can_index_shop_active_providers_active_products
+20) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::auth_user_can_index_shop_active_providers_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -11236,7 +11044,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Providers/Relationships/Products/IndexShopProvidersProductsTest.php:41
 
-24) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::guest_user_can_index_shop_active_providers_active_products
+21) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers\Relationships\Products\IndexShopProvidersProductsTest::guest_user_can_index_shop_active_providers_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -11745,7 +11553,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Providers/Relationships/Products/IndexShopProvidersProductsTest.php:50
 
-25) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::auth_user_can_index_shop_active_subcategories_active_products
+22) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::auth_user_can_index_shop_active_subcategories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -12254,7 +12062,7 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/vendor/cloudcreativity/json-api-testing/src/Concerns/HasHttpAssertions.php:167
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Subcategories/Relationships/Products/IndexShopSubcategoriesProductsTest.php:41
 
-26) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::guest_user_can_index_shop_active_subcategories_active_products
+23) EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products\IndexShopSubcategoriesProductsTest::guest_user_can_index_shop_active_subcategories_active_products
 Failed asserting that the HTTP status 500 is 200. The response errors were:
 {
     "errors": [
@@ -12764,4 +12572,4 @@ Failed asserting that the HTTP status 500 is 200. The response errors were:
 /var/www/html/tests/Feature/JsonApi/V1/Shop/Subcategories/Relationships/Products/IndexShopSubcategoriesProductsTest.php:50
 
 [37;41mERRORS![0m
-[37;41mTests: 595[0m[37;41m, Assertions: 2870[0m[37;41m, Errors: 1[0m[37;41m, Failures: 26[0m[37;41m.[0m
+[37;41mTests: 595[0m[37;41m, Assertions: 2872[0m[37;41m, Errors: 1[0m[37;41m, Failures: 23[0m[37;41m.[0m

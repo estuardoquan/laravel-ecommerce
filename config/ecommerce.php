@@ -2,16 +2,6 @@
 
 return [
     'models' => [
-
-        /*
-         * When using the "HasGeolocations" trait from this package, we need to know which
-         * Eloquent model should be used to retrieve your geolocations. Of course, it
-         * is often just the "Geolocation" model but you may use whatever you like.
-         *
-         * The model you want to use as the "Geolocation" model needs to implement the
-         * `EQ\LaravelGeolocation\Contracts\Geolocation` contract.
-         */
-
         'address' => \EQ\LaravelEcommerce\Models\Address::class,
         'category' => \EQ\LaravelEcommerce\Models\Category::class,
         'department' => \EQ\LaravelEcommerce\Models\Department::class,
@@ -25,21 +15,9 @@ return [
     ],
     'table_names' => [
 
-        /*
-         * When using the "HasGeolocations" trait from this package, we need to know which
-         * table should be used to retrieve your geolocations. We have chosen a basic
-         * default value but you may easily change it to any table you like.
-         */
         'plus' => 'plus',
         'products' => 'products',
         'product_variants' => 'product_variants',
-
-        /*
-         * When using the "HasGeolocations" trait from this package, we need to know which
-         * table should be used to retrieve your models geolocations. We have chosen a
-         * basic default value but you may easily change it to any table you like.
-         */
-
         'model_has_plus' => 'model_has_plus',
     ],
     'column_names' => [
