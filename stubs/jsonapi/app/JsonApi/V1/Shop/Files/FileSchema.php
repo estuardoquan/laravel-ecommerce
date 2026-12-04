@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Files;
 
-use EQ\Laravel\Ecommerce\Proxies\Shop\File;
+use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\File;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;

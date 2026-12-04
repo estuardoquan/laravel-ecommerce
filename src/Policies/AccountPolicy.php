@@ -2,7 +2,7 @@
 
 namespace EQ\Laravel\Ecommerce\Policies;
 
-use EQ\Laravel\Ecommerce\Proxies\Admin\Account;
+use EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin\Account;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 

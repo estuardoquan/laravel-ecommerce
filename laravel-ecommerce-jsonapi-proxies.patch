@@ -1,0 +1,736 @@
+diff --git a/src/Proxies/Shop/Account.php b/src/JsonApi/Proxies/Admin/Account.php
+similarity index 84%
+rename from src/Proxies/Shop/Account.php
+rename to src/JsonApi/Proxies/Admin/Account.php
+index c076164..1e4eeee 100644
+--- a/src/Proxies/Shop/Account.php
++++ b/src/JsonApi/Proxies/Admin/Account.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use App\Models\User;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Address.php b/src/JsonApi/Proxies/Admin/Address.php
+similarity index 86%
+rename from src/Proxies/Shop/Address.php
+rename to src/JsonApi/Proxies/Admin/Address.php
+index b453635..4eb80ca 100644
+--- a/src/Proxies/Shop/Address.php
++++ b/src/JsonApi/Proxies/Admin/Address.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Category.php b/src/JsonApi/Proxies/Admin/Category.php
+similarity index 86%
+rename from src/Proxies/Admin/Category.php
+rename to src/JsonApi/Proxies/Admin/Category.php
+index 87bfa1c..dbdfcde 100644
+--- a/src/Proxies/Admin/Category.php
++++ b/src/JsonApi/Proxies/Admin/Category.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Department.php b/src/JsonApi/Proxies/Admin/Department.php
+similarity index 87%
+rename from src/Proxies/Admin/Department.php
+rename to src/JsonApi/Proxies/Admin/Department.php
+index 574f9e8..7bf0eea 100644
+--- a/src/Proxies/Admin/Department.php
++++ b/src/JsonApi/Proxies/Admin/Department.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/File.php b/src/JsonApi/Proxies/Admin/File.php
+similarity index 85%
+rename from src/Proxies/Admin/File.php
+rename to src/JsonApi/Proxies/Admin/File.php
+index ecc5ecc..2324631 100644
+--- a/src/Proxies/Admin/File.php
++++ b/src/JsonApi/Proxies/Admin/File.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use App\Models\File as FileModel;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Order.php b/src/JsonApi/Proxies/Admin/Order.php
+similarity index 86%
+rename from src/Proxies/Shop/Order.php
+rename to src/JsonApi/Proxies/Admin/Order.php
+index 5df37dc..13c95cd 100644
+--- a/src/Proxies/Shop/Order.php
++++ b/src/JsonApi/Proxies/Admin/Order.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/OrderDetail.php b/src/JsonApi/Proxies/Admin/OrderDetail.php
+similarity index 87%
+rename from src/Proxies/Shop/OrderDetail.php
+rename to src/JsonApi/Proxies/Admin/OrderDetail.php
+index 43e935b..1f00dd5 100644
+--- a/src/Proxies/Shop/OrderDetail.php
++++ b/src/JsonApi/Proxies/Admin/OrderDetail.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Plu.php b/src/JsonApi/Proxies/Admin/Plu.php
+similarity index 85%
+rename from src/Proxies/Admin/Plu.php
+rename to src/JsonApi/Proxies/Admin/Plu.php
+index 9df159f..73c7fb6 100644
+--- a/src/Proxies/Admin/Plu.php
++++ b/src/JsonApi/Proxies/Admin/Plu.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Product.php b/src/JsonApi/Proxies/Admin/Product.php
+similarity index 86%
+rename from src/Proxies/Shop/Product.php
+rename to src/JsonApi/Proxies/Admin/Product.php
+index 1fcfd95..9675dc8 100644
+--- a/src/Proxies/Shop/Product.php
++++ b/src/JsonApi/Proxies/Admin/Product.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/ProductVariant.php b/src/JsonApi/Proxies/Admin/ProductVariant.php
+similarity index 87%
+rename from src/Proxies/Shop/ProductVariant.php
+rename to src/JsonApi/Proxies/Admin/ProductVariant.php
+index 8ccc352..c1e7886 100644
+--- a/src/Proxies/Shop/ProductVariant.php
++++ b/src/JsonApi/Proxies/Admin/ProductVariant.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Provider.php b/src/JsonApi/Proxies/Admin/Provider.php
+similarity index 86%
+rename from src/Proxies/Shop/Provider.php
+rename to src/JsonApi/Proxies/Admin/Provider.php
+index 000dcbb..6bf820d 100644
+--- a/src/Proxies/Shop/Provider.php
++++ b/src/JsonApi/Proxies/Admin/Provider.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Subcategory.php b/src/JsonApi/Proxies/Admin/Subcategory.php
+similarity index 87%
+rename from src/Proxies/Shop/Subcategory.php
+rename to src/JsonApi/Proxies/Admin/Subcategory.php
+index 6a538c8..00b807a 100644
+--- a/src/Proxies/Shop/Subcategory.php
++++ b/src/JsonApi/Proxies/Admin/Subcategory.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Account.php b/src/JsonApi/Proxies/Shop/Account.php
+similarity index 84%
+rename from src/Proxies/Admin/Account.php
+rename to src/JsonApi/Proxies/Shop/Account.php
+index a25eca8..00a20c1 100644
+--- a/src/Proxies/Admin/Account.php
++++ b/src/JsonApi/Proxies/Shop/Account.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use App\Models\User;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Address.php b/src/JsonApi/Proxies/Shop/Address.php
+similarity index 86%
+rename from src/Proxies/Admin/Address.php
+rename to src/JsonApi/Proxies/Shop/Address.php
+index cb201c4..ab824d4 100644
+--- a/src/Proxies/Admin/Address.php
++++ b/src/JsonApi/Proxies/Shop/Address.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Category.php b/src/JsonApi/Proxies/Shop/Category.php
+similarity index 86%
+rename from src/Proxies/Shop/Category.php
+rename to src/JsonApi/Proxies/Shop/Category.php
+index a7e4de8..b8f788c 100644
+--- a/src/Proxies/Shop/Category.php
++++ b/src/JsonApi/Proxies/Shop/Category.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Department.php b/src/JsonApi/Proxies/Shop/Department.php
+similarity index 87%
+rename from src/Proxies/Shop/Department.php
+rename to src/JsonApi/Proxies/Shop/Department.php
+index 5949606..db740c5 100644
+--- a/src/Proxies/Shop/Department.php
++++ b/src/JsonApi/Proxies/Shop/Department.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/File.php b/src/JsonApi/Proxies/Shop/File.php
+similarity index 85%
+rename from src/Proxies/Shop/File.php
+rename to src/JsonApi/Proxies/Shop/File.php
+index 642a724..a713490 100644
+--- a/src/Proxies/Shop/File.php
++++ b/src/JsonApi/Proxies/Shop/File.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use App\Models\File as FileModel;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Order.php b/src/JsonApi/Proxies/Shop/Order.php
+similarity index 86%
+rename from src/Proxies/Admin/Order.php
+rename to src/JsonApi/Proxies/Shop/Order.php
+index a864758..c59c766 100644
+--- a/src/Proxies/Admin/Order.php
++++ b/src/JsonApi/Proxies/Shop/Order.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/OrderDetail.php b/src/JsonApi/Proxies/Shop/OrderDetail.php
+similarity index 87%
+rename from src/Proxies/Admin/OrderDetail.php
+rename to src/JsonApi/Proxies/Shop/OrderDetail.php
+index e5d43e2..c4ba10c 100644
+--- a/src/Proxies/Admin/OrderDetail.php
++++ b/src/JsonApi/Proxies/Shop/OrderDetail.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Plu.php b/src/JsonApi/Proxies/Shop/Plu.php
+similarity index 85%
+rename from src/Proxies/Shop/Plu.php
+rename to src/JsonApi/Proxies/Shop/Plu.php
+index 346d0b7..81d8d45 100644
+--- a/src/Proxies/Shop/Plu.php
++++ b/src/JsonApi/Proxies/Shop/Plu.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Shop/Policies/AccountPolicy.php b/src/JsonApi/Proxies/Shop/Policies/AccountPolicy.php
+similarity index 91%
+rename from src/Proxies/Shop/Policies/AccountPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/AccountPolicy.php
+index 0139503..2251a60 100644
+--- a/src/Proxies/Shop/Policies/AccountPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/AccountPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Account;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Account;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/CategoryPolicy.php b/src/JsonApi/Proxies/Shop/Policies/CategoryPolicy.php
+similarity index 92%
+rename from src/Proxies/Shop/Policies/CategoryPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/CategoryPolicy.php
+index 3cecea4..99c671f 100644
+--- a/src/Proxies/Shop/Policies/CategoryPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/CategoryPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Category;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Category;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/DepartmentPolicy.php b/src/JsonApi/Proxies/Shop/Policies/DepartmentPolicy.php
+similarity index 92%
+rename from src/Proxies/Shop/Policies/DepartmentPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/DepartmentPolicy.php
+index 184c6d3..1f0a500 100644
+--- a/src/Proxies/Shop/Policies/DepartmentPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/DepartmentPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Department;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Department;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/FilePolicy.php b/src/JsonApi/Proxies/Shop/Policies/FilePolicy.php
+similarity index 91%
+rename from src/Proxies/Shop/Policies/FilePolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/FilePolicy.php
+index 2cf5eda..b499ff0 100644
+--- a/src/Proxies/Shop/Policies/FilePolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/FilePolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\File;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\File;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/OrderDetailPolicy.php b/src/JsonApi/Proxies/Shop/Policies/OrderDetailPolicy.php
+similarity index 92%
+rename from src/Proxies/Shop/Policies/OrderDetailPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/OrderDetailPolicy.php
+index 068aa78..a2e6128 100644
+--- a/src/Proxies/Shop/Policies/OrderDetailPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/OrderDetailPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\OrderDetail;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\OrderDetail;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/OrderPolicy.php b/src/JsonApi/Proxies/Shop/Policies/OrderPolicy.php
+similarity index 93%
+rename from src/Proxies/Shop/Policies/OrderPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/OrderPolicy.php
+index 6aa95aa..c952415 100644
+--- a/src/Proxies/Shop/Policies/OrderPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/OrderPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Order;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Order;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/ProductPolicy.php b/src/JsonApi/Proxies/Shop/Policies/ProductPolicy.php
+similarity index 94%
+rename from src/Proxies/Shop/Policies/ProductPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/ProductPolicy.php
+index bb4d378..953770a 100644
+--- a/src/Proxies/Shop/Policies/ProductPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/ProductPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Product;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Product;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/ProviderPolicy.php b/src/JsonApi/Proxies/Shop/Policies/ProviderPolicy.php
+similarity index 92%
+rename from src/Proxies/Shop/Policies/ProviderPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/ProviderPolicy.php
+index b50ae08..5cbd39a 100644
+--- a/src/Proxies/Shop/Policies/ProviderPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/ProviderPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Provider;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Provider;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Shop/Policies/SubcategoryPolicy.php b/src/JsonApi/Proxies/Shop/Policies/SubcategoryPolicy.php
+similarity index 92%
+rename from src/Proxies/Shop/Policies/SubcategoryPolicy.php
+rename to src/JsonApi/Proxies/Shop/Policies/SubcategoryPolicy.php
+index 8de7b03..929e2fc 100644
+--- a/src/Proxies/Shop/Policies/SubcategoryPolicy.php
++++ b/src/JsonApi/Proxies/Shop/Policies/SubcategoryPolicy.php
+@@ -1,8 +1,8 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Subcategory;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Subcategory;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/src/Proxies/Admin/Product.php b/src/JsonApi/Proxies/Shop/Product.php
+similarity index 86%
+rename from src/Proxies/Admin/Product.php
+rename to src/JsonApi/Proxies/Shop/Product.php
+index 34e693a..3c1f287 100644
+--- a/src/Proxies/Admin/Product.php
++++ b/src/JsonApi/Proxies/Shop/Product.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/ProductVariant.php b/src/JsonApi/Proxies/Shop/ProductVariant.php
+similarity index 87%
+rename from src/Proxies/Admin/ProductVariant.php
+rename to src/JsonApi/Proxies/Shop/ProductVariant.php
+index faf319d..88c11cd 100644
+--- a/src/Proxies/Admin/ProductVariant.php
++++ b/src/JsonApi/Proxies/Shop/ProductVariant.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Provider.php b/src/JsonApi/Proxies/Shop/Provider.php
+similarity index 86%
+rename from src/Proxies/Admin/Provider.php
+rename to src/JsonApi/Proxies/Shop/Provider.php
+index a82cfec..b2d8078 100644
+--- a/src/Proxies/Admin/Provider.php
++++ b/src/JsonApi/Proxies/Shop/Provider.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Proxies/Admin/Subcategory.php b/src/JsonApi/Proxies/Shop/Subcategory.php
+similarity index 87%
+rename from src/Proxies/Admin/Subcategory.php
+rename to src/JsonApi/Proxies/Shop/Subcategory.php
+index ef13b20..1539e59 100644
+--- a/src/Proxies/Admin/Subcategory.php
++++ b/src/JsonApi/Proxies/Shop/Subcategory.php
+@@ -1,6 +1,6 @@
+ <?php
+ 
+-namespace EQ\Laravel\Ecommerce\Proxies\Admin;
++namespace EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop;
+ 
+ use Illuminate\Database\Eloquent\Model;
+ use LaravelJsonApi\Eloquent\Proxy;
+diff --git a/src/Policies/AccountPolicy.php b/src/Policies/AccountPolicy.php
+index f2b377a..1a034cf 100644
+--- a/src/Policies/AccountPolicy.php
++++ b/src/Policies/AccountPolicy.php
+@@ -2,7 +2,7 @@
+ 
+ namespace EQ\Laravel\Ecommerce\Policies;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Admin\Account;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin\Account;
+ use App\Models\User;
+ use Illuminate\Auth\Access\Response;
+ 
+diff --git a/stubs/jsonapi/app/Http/Controllers/Api/V1/Users/UserController.php b/stubs/jsonapi/app/Http/Controllers/Api/V1/Users/UserController.php
+index 0c944cf..0d6f074 100644
+--- a/stubs/jsonapi/app/Http/Controllers/Api/V1/Users/UserController.php
++++ b/stubs/jsonapi/app/Http/Controllers/Api/V1/Users/UserController.php
+@@ -3,7 +3,7 @@
+ namespace App\Http\Controllers\Api\V1\Users;
+ 
+ use App\Http\Controllers\Controller;
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Account;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Account;
+ use Illuminate\Support\Facades\Auth;
+ use Illuminate\Support\Facades\Gate;
+ use LaravelJsonApi\Core\Responses\DataResponse;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Admins/Users/UserSchema.php b/stubs/jsonapi/app/JsonApi/V1/Admins/Users/UserSchema.php
+index 29c3cd0..2904c79 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Admins/Users/UserSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Admins/Users/UserSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Admins\Users;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Admin\Account;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin\Account;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Categories/CategorySchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Categories/CategorySchema.php
+index fc76e61..895b8e0 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Categories/CategorySchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Categories/CategorySchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Categories;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Category;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Category;
+ use Illuminate\Http\Request;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Departments/DepartmentSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Departments/DepartmentSchema.php
+index 53eff95..09b890e 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Departments/DepartmentSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Departments/DepartmentSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Departments;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Department;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Department;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Files/FileSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Files/FileSchema.php
+index 885cb83..3b7bbdf 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Files/FileSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Files/FileSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Files;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\File;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\File;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/OrderDetails/OrderDetailSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/OrderDetails/OrderDetailSchema.php
+index 2345b49..2b94437 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/OrderDetails/OrderDetailSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/OrderDetails/OrderDetailSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\OrderDetails;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\OrderDetail;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\OrderDetail;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Orders/OrderSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Orders/OrderSchema.php
+index fb4fb72..3139391 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Orders/OrderSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Orders/OrderSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Orders;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Order;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Order;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Plus/PluSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Plus/PluSchema.php
+index fae2d43..709c250 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Plus/PluSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Plus/PluSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Plus;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Plu;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Plu;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/ProductVariants/ProductVariantSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/ProductVariants/ProductVariantSchema.php
+index b906cbf..5c6946f 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/ProductVariants/ProductVariantSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/ProductVariants/ProductVariantSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\ProductVariants;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\ProductVariant;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\ProductVariant;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductResource.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductResource.php
+index 03971c9..d61ce64 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductResource.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductResource.php
+@@ -2,12 +2,12 @@
+ 
+ namespace App\JsonApi\V1\Shop\Products;
+ 
+-use EQ\Laravel\Ecommerce\Proxies;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies;
+ use Illuminate\Http\Request;
+ use LaravelJsonApi\Core\Resources\JsonApiResource;
+ 
+ /**
+- * @property \EQ\Laravel\Ecommerce\Proxies\Shop\Product $resource
++ * @property \EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Product $resource
+  */
+ class ProductResource extends JsonApiResource
+ {
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductSchema.php
+index a2908cc..69861dd 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Products/ProductSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Products;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Product;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Product;
+ use Illuminate\Http\Request;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Providers/ProviderSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Providers/ProviderSchema.php
+index de0a30e..671ae54 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Providers/ProviderSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Providers/ProviderSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Providers;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Provider;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Provider;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Roles/RoleSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Roles/RoleSchema.php
+index 7c367b7..5ca9b29 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Roles/RoleSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Roles/RoleSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Roles;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Role;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Role;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Subcategories/SubcategorySchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Subcategories/SubcategorySchema.php
+index bee1a28..0220e72 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Subcategories/SubcategorySchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Subcategories/SubcategorySchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Subcategories;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Subcategory;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Subcategory;
+ use Illuminate\Http\Request;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\Boolean;
+diff --git a/stubs/jsonapi/app/JsonApi/V1/Shop/Users/UserSchema.php b/stubs/jsonapi/app/JsonApi/V1/Shop/Users/UserSchema.php
+index 6fd0108..c50b778 100644
+--- a/stubs/jsonapi/app/JsonApi/V1/Shop/Users/UserSchema.php
++++ b/stubs/jsonapi/app/JsonApi/V1/Shop/Users/UserSchema.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\JsonApi\V1\Shop\Users;
+ 
+-use EQ\Laravel\Ecommerce\Proxies\Shop\Account;
++use EQ\Laravel\Ecommerce\JsonApi\Proxies\Shop\Account;
+ use LaravelJsonApi\Eloquent\Contracts\Paginator;
+ use LaravelJsonApi\Eloquent\Fields\DateTime;
+ use LaravelJsonApi\Eloquent\Fields\ID;
