@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce;
+namespace EQ\Laravel\Ecommerce;
 
-use EQ\LaravelEcommerce\Contracts\Plu;
-use EQ\LaravelEcommerce\Contracts\Product;
-use EQ\LaravelEcommerce\Contracts\ProductVariant;
+use EQ\Laravel\Ecommerce\Contracts\Plu;
+use EQ\Laravel\Ecommerce\Contracts\Product;
+use EQ\Laravel\Ecommerce\Contracts\ProductVariant;
 use Illuminate\Cache\CacheManager;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Contracts\Cache\Store;

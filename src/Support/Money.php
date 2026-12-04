@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Support;
+namespace EQ\Laravel\Ecommerce\Support;
 
 class Money
 {

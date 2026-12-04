@@ -1,13 +1,13 @@
 <?php
 
-namespace EQ\LaravelEcommerce;
+namespace EQ\Laravel\Ecommerce;
 
-use EQ\LaravelEcommerce\Commands\CacheResetCommand;
-use EQ\LaravelEcommerce\Commands\InitCommand;
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
-use EQ\LaravelEcommerce\Contracts\Product as ProductContract;
-use EQ\LaravelEcommerce\Contracts\ProductVariant as ProductVariantContract;
+use EQ\Laravel\Ecommerce\Commands\CacheResetCommand;
+use EQ\Laravel\Ecommerce\Commands\InitCommand;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Contracts\Plu as PluContract;
+use EQ\Laravel\Ecommerce\Contracts\Product as ProductContract;
+use EQ\Laravel\Ecommerce\Contracts\ProductVariant as ProductVariantContract;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Filesystem\Filesystem;

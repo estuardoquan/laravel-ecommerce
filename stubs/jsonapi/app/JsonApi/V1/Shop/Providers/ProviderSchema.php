@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Shop\Providers;
 
-use EQ\LaravelEcommerce\Proxies\Shop\Provider;
+use EQ\Laravel\Ecommerce\Proxies\Shop\Provider;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
 use LaravelJsonApi\Eloquent\Fields\DateTime;

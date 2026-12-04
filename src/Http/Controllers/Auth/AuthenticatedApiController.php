@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Auth;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
 use Illuminate\Http\Response;
 
 class AuthenticatedApiController extends Controller

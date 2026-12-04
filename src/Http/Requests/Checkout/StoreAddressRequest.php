@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Requests\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Requests\Checkout;
 
 class StoreAddressRequest extends CheckoutRequest
 {

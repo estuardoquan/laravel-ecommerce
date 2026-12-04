@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Roles;
 
-use EQ\LaravelEcommerce\Models\Role;
+use EQ\Laravel\Ecommerce\Models\Role;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;

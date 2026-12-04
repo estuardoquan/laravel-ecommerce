@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Settings;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Settings;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;

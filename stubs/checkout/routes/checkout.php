@@ -1,9 +1,9 @@
 <?php
 
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\AddressController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\CheckoutController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\FakeAuthenticationController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\PaymentMethodController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\AddressController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\CheckoutController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\FakeAuthenticationController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\PaymentMethodController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')

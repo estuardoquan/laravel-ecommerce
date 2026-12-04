@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Models;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Models;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Enums\OrderStatus;
-use EQ\LaravelEcommerce\Models\Order;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Enums\OrderStatus;
+use EQ\Laravel\Ecommerce\Models\Order;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use PHPUnit\Framework\Attributes\Test;
 

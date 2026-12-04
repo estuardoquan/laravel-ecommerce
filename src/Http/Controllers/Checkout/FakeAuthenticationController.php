@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Checkout;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\CheckoutRequest;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\CheckoutRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 

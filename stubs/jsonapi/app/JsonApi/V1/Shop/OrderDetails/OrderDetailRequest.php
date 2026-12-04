@@ -2,8 +2,8 @@
 
 namespace App\JsonApi\V1\Shop\OrderDetails;
 
-use EQ\LaravelEcommerce\Models\Product;
-use EQ\LaravelEcommerce\Models\ProductVariant;
+use EQ\Laravel\Ecommerce\Models\Product;
+use EQ\Laravel\Ecommerce\Models\ProductVariant;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;

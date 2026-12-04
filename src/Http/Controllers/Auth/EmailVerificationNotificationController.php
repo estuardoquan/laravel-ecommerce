@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Auth;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Auth;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

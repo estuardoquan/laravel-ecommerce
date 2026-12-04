@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Contracts;
+namespace EQ\Laravel\Ecommerce\Contracts;
 
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
  * @property string $slug
  * @property int $stock
  *
- * @mixin \EQ\LaravelEcommerce\Models\Plu
+ * @mixin \EQ\Laravel\Ecommerce\Models\Plu
  */
 interface Plu
 {

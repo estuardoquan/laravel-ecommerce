@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Auth;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Auth\LoginRequest;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Auth\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;

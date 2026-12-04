@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Policies;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Policies;
 
-use EQ\LaravelEcommerce\Models;
-use EQ\LaravelEcommerce\Policies;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models;
+use EQ\Laravel\Ecommerce\Policies;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;

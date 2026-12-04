@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Checkout\Concerns;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Checkout\Concerns;
 
-use EQ\LaravelEcommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
 

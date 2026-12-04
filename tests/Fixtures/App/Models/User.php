@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use EQ\LaravelEcommerce\Tests\Fixtures\Factories\UserFactory;
-use EQ\LaravelEcommerce\Traits\MorphAddresses;
+use EQ\Laravel\Ecommerce\Tests\Fixtures\Factories\UserFactory;
+use EQ\Laravel\Ecommerce\Traits\MorphAddresses;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

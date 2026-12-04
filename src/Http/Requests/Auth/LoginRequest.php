@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Requests\Auth;
+namespace EQ\Laravel\Ecommerce\Http\Requests\Auth;
 
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;

@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Observers;
+namespace EQ\Laravel\Ecommerce\Observers;
 
 use Illuminate\Database\Eloquent\Model;
 

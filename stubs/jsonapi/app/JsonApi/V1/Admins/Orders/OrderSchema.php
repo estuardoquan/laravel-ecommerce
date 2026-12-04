@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Orders;
 
-use EQ\LaravelEcommerce\Models\Order;
+use EQ\Laravel\Ecommerce\Models\Order;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;

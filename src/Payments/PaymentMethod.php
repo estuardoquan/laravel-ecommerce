@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Payments;
+namespace EQ\Laravel\Ecommerce\Payments;
 
 /**
  * A card registered with the gateway. Holds no card number or CVV, only the

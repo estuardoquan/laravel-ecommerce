@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\Commands;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\Commands;
 
-use EQ\LaravelEcommerce\Tests\Fixtures\Commands\InstallCheckoutCommand;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Tests\Fixtures\Commands\InstallCheckoutCommand;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Filesystem\Filesystem;
 use PHPUnit\Framework\Attributes\Test;

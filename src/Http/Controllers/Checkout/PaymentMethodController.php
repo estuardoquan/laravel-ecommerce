@@ -1,13 +1,13 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Checkout;
 
-use EQ\LaravelEcommerce\Checkout\CheckoutSession;
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\UpdatePaymentMethodRequest;
-use EQ\LaravelEcommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Checkout\CheckoutSession;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\UpdatePaymentMethodRequest;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
 use Illuminate\Http\RedirectResponse;
 
 class PaymentMethodController extends Controller

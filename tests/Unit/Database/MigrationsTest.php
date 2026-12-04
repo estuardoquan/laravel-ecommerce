@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Database;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Database;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;

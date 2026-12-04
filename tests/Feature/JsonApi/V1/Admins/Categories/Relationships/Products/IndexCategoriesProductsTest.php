@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Categories\Relationships\Products;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Admins\Categories\Relationships\Products;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Category;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Category;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 

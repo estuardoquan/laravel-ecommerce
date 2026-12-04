@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Checkout;
 
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\SelectAddressRequest;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\StoreAddressRequest;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\SelectAddressRequest;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\StoreAddressRequest;
 use Illuminate\Http\RedirectResponse;
 
 class AddressController extends Controller

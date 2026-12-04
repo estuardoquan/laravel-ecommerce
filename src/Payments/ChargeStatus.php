@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Payments;
+namespace EQ\Laravel\Ecommerce\Payments;
 
 enum ChargeStatus: string
 {

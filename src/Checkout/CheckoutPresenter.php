@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Checkout;
+namespace EQ\Laravel\Ecommerce\Checkout;
 
-use EQ\LaravelEcommerce\Support\Money;
+use EQ\Laravel\Ecommerce\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 
 /**

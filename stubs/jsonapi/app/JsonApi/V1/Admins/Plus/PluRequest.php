@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Plus;
 
-use EQ\LaravelEcommerce\Rules\Rule as CustomRule;
+use EQ\Laravel\Ecommerce\Rules\Rule as CustomRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\Rule;
 use LaravelJsonApi\Laravel\Http\Requests\ResourceRequest;

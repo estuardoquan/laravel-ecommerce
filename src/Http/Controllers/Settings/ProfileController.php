@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Settings;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Settings;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Settings\ProfileUpdateRequest;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Settings\ProfileUpdateRequest;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

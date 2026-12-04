@@ -1,12 +1,12 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\Checkout;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\Checkout;
 
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\AddressController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\CheckoutController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\FakeAuthenticationController;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\PaymentMethodController;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\AddressController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\CheckoutController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\FakeAuthenticationController;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\PaymentMethodController;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;

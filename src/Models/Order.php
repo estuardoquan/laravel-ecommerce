@@ -1,12 +1,12 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
-use EQ\LaravelEcommerce\Database\Factories\OrderFactory;
-use EQ\LaravelEcommerce\Enums\OrderStatus;
-use EQ\LaravelEcommerce\Policies\OrderPolicy;
-use EQ\LaravelEcommerce\Support\Money;
-use EQ\LaravelEcommerce\Traits\HasAddreses;
+use EQ\Laravel\Ecommerce\Database\Factories\OrderFactory;
+use EQ\Laravel\Ecommerce\Enums\OrderStatus;
+use EQ\Laravel\Ecommerce\Policies\OrderPolicy;
+use EQ\Laravel\Ecommerce\Support\Money;
+use EQ\Laravel\Ecommerce\Traits\HasAddreses;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

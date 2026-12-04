@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Departments\Relationships\Categories;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Admins\Departments\Relationships\Categories;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Category;
-use EQ\LaravelEcommerce\Models\Department;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Category;
+use EQ\Laravel\Ecommerce\Models\Department;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;

@@ -1,14 +1,14 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Payments\Gateways;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Payments\Gateways;
 
-use EQ\LaravelEcommerce\Payments\Card;
-use EQ\LaravelEcommerce\Payments\Charge;
-use EQ\LaravelEcommerce\Payments\ChargeStatus;
-use EQ\LaravelEcommerce\Payments\Gateways\FakeGateway;
-use EQ\LaravelEcommerce\Payments\PaymentException;
-use EQ\LaravelEcommerce\Payments\PaymentMethod;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Payments\Card;
+use EQ\Laravel\Ecommerce\Payments\Charge;
+use EQ\Laravel\Ecommerce\Payments\ChargeStatus;
+use EQ\Laravel\Ecommerce\Payments\Gateways\FakeGateway;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Payments\PaymentMethod;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class FakeGatewayTest extends CheckoutTestCase

@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Contracts;
+namespace EQ\Laravel\Ecommerce\Contracts;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $name
  * @property string $slug
  *
- * @mixin \EQ\LaravelEcommerce\Models\Product
+ * @mixin \EQ\Laravel\Ecommerce\Models\Product
  */
 interface Product
 {

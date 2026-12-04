@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Fixtures\Commands;
+namespace EQ\Laravel\Ecommerce\Tests\Fixtures\Commands;
 
-use EQ\LaravelEcommerce\Commands\InitCommand;
+use EQ\Laravel\Ecommerce\Commands\InitCommand;
 
 /**
  * Runs only InitCommand::installCheckout(), without Composer or vendor:publish.

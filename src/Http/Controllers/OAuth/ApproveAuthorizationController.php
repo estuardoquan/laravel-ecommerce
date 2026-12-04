@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\OAuth;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\OAuth;
 
 use League\OAuth2\Server\AuthorizationServer;
 use Laravel\Passport\Http\Controllers\ApproveAuthorizationController as PassportApproveAuthorizationController;

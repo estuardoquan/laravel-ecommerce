@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Enums;
+namespace EQ\Laravel\Ecommerce\Enums;
 
 enum OrderStatus: string
 {

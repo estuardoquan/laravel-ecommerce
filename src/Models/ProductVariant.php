@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
-use EQ\LaravelEcommerce\Contracts\ProductVariant as ProductVariantContract;
-use EQ\LaravelEcommerce\Database\Factories\ProductVariantFactory;
-use EQ\LaravelEcommerce\Policies\ProductVariantPolicy;
-use EQ\LaravelEcommerce\Traits\HasPlu;
+use EQ\Laravel\Ecommerce\Contracts\ProductVariant as ProductVariantContract;
+use EQ\Laravel\Ecommerce\Database\Factories\ProductVariantFactory;
+use EQ\Laravel\Ecommerce\Policies\ProductVariantPolicy;
+use EQ\Laravel\Ecommerce\Traits\HasPlu;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

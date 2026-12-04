@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Policies;
+namespace EQ\Laravel\Ecommerce\Policies;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;

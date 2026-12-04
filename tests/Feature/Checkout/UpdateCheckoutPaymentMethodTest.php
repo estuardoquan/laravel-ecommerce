@@ -1,12 +1,12 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\Checkout;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\Checkout;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Payments\PaymentException;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
-use EQ\LaravelEcommerce\Tests\Fixtures\Payments\RecordingGateway;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Tests\Fixtures\Payments\RecordingGateway;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;

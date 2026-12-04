@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Products;
 
-use EQ\LaravelEcommerce\Models\Product;
+use EQ\Laravel\Ecommerce\Models\Product;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;

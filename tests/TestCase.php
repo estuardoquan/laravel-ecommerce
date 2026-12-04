@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests;
+namespace EQ\Laravel\Ecommerce\Tests;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\EcommerceServiceProvider;
-use EQ\LaravelEcommerce\Models\Permission;
-use EQ\LaravelEcommerce\Models\Role;
+use EQ\Laravel\Ecommerce\EcommerceServiceProvider;
+use EQ\Laravel\Ecommerce\Models\Permission;
+use EQ\Laravel\Ecommerce\Models\Role;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Passport\PassportServiceProvider;

@@ -1,13 +1,13 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Payments\Gateways;
+namespace EQ\Laravel\Ecommerce\Payments\Gateways;
 
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Payments\Card;
-use EQ\LaravelEcommerce\Payments\Charge;
-use EQ\LaravelEcommerce\Payments\ChargeResult;
-use EQ\LaravelEcommerce\Payments\PaymentException;
-use EQ\LaravelEcommerce\Payments\PaymentMethod;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Payments\Card;
+use EQ\Laravel\Ecommerce\Payments\Charge;
+use EQ\Laravel\Ecommerce\Payments\ChargeResult;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Payments\PaymentMethod;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 

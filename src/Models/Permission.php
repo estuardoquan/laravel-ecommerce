@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
 use Spatie\Permission\Models\Permission as SpatiePermission;
 

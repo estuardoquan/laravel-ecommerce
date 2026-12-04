@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Landing;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Landing;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Models\Department;
-use EQ\LaravelEcommerce\Models\Provider;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Models\Department;
+use EQ\Laravel\Ecommerce\Models\Provider;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;

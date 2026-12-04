@@ -3,8 +3,8 @@
 namespace App\JsonApi\V1\Admins;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models;
-use EQ\LaravelEcommerce\Observers;
+use EQ\Laravel\Ecommerce\Models;
+use EQ\Laravel\Ecommerce\Observers;
 use LaravelJsonApi\Core\Server\Server as BaseServer;
 
 class Server extends BaseServer

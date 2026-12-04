@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Models;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Models;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class OrderDetailTest extends CheckoutTestCase

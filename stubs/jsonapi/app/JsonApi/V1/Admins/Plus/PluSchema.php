@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Plus;
 
-use EQ\LaravelEcommerce\Models\Plu;
+use EQ\Laravel\Ecommerce\Models\Plu;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;

@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Orders;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Shop\Orders;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Order;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Order;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;

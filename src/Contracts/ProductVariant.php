@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Contracts;
+namespace EQ\Laravel\Ecommerce\Contracts;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $key
  * @property string $value
  *
- * @mixin \EQ\LaravelEcommerce\Models\ProductVariant
+ * @mixin \EQ\Laravel\Ecommerce\Models\ProductVariant
  */
 interface ProductVariant
 {

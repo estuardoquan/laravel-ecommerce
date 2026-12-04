@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Checkout;
+namespace EQ\Laravel\Ecommerce\Checkout;
 
-use EQ\LaravelEcommerce\Payments\PaymentMethod;
+use EQ\Laravel\Ecommerce\Payments\PaymentMethod;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Database\Eloquent\Model;
 

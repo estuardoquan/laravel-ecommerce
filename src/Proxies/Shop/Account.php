@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Proxies\Shop;
+namespace EQ\Laravel\Ecommerce\Proxies\Shop;
 
 use App\Models\User;
 use LaravelJsonApi\Eloquent\Proxy;

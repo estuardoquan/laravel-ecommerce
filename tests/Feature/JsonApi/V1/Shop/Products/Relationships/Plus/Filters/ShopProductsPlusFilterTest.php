@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Plus\Filters;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Shop\Products\Relationships\Plus\Filters;
 
-use EQ\LaravelEcommerce\Models\Product;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Product;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class ShopProductsPlusFilterTest extends TestCase

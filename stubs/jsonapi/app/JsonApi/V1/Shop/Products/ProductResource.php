@@ -2,12 +2,12 @@
 
 namespace App\JsonApi\V1\Shop\Products;
 
-use EQ\LaravelEcommerce\Proxies;
+use EQ\Laravel\Ecommerce\Proxies;
 use Illuminate\Http\Request;
 use LaravelJsonApi\Core\Resources\JsonApiResource;
 
 /**
- * @property \EQ\LaravelEcommerce\Proxies\Shop\Product $resource
+ * @property \EQ\Laravel\Ecommerce\Proxies\Shop\Product $resource
  */
 class ProductResource extends JsonApiResource
 {

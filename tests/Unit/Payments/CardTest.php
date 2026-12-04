@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Payments;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Payments;
 
-use EQ\LaravelEcommerce\Payments\Card;
+use EQ\Laravel\Ecommerce\Payments\Card;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

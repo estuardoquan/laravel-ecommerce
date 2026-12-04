@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Admins\Roles;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Admins\Roles;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Role;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Role;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;

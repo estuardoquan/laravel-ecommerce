@@ -1,19 +1,19 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Checkout;
 
-use EQ\LaravelEcommerce\Checkout\CheckoutPresenter;
-use EQ\LaravelEcommerce\Checkout\CheckoutSession;
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Enums\OrderStatus;
-use EQ\LaravelEcommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\ApproveRequest;
-use EQ\LaravelEcommerce\Http\Requests\Checkout\CheckoutRequest;
-use EQ\LaravelEcommerce\Payments\Charge;
-use EQ\LaravelEcommerce\Payments\ChargeResult;
-use EQ\LaravelEcommerce\Payments\ChargeStatus;
-use EQ\LaravelEcommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Checkout\CheckoutPresenter;
+use EQ\Laravel\Ecommerce\Checkout\CheckoutSession;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Enums\OrderStatus;
+use EQ\Laravel\Ecommerce\Http\Controllers\Checkout\Concerns\ValidatesOrderState;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\ApproveRequest;
+use EQ\Laravel\Ecommerce\Http\Requests\Checkout\CheckoutRequest;
+use EQ\Laravel\Ecommerce\Payments\Charge;
+use EQ\Laravel\Ecommerce\Payments\ChargeResult;
+use EQ\Laravel\Ecommerce\Payments\ChargeStatus;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;

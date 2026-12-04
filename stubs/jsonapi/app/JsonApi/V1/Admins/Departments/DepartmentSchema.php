@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Departments;
 
-use EQ\LaravelEcommerce\Models\Department;
+use EQ\Laravel\Ecommerce\Models\Department;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\Boolean;
 use LaravelJsonApi\Eloquent\Fields\DateTime;

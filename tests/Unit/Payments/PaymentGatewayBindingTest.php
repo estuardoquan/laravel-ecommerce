@@ -1,13 +1,13 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Payments;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Payments;
 
-use EQ\LaravelEcommerce\Contracts\PaymentGateway;
-use EQ\LaravelEcommerce\Payments\Card;
-use EQ\LaravelEcommerce\Payments\Gateways\FakeGateway;
-use EQ\LaravelEcommerce\Payments\Gateways\N1coGateway;
-use EQ\LaravelEcommerce\Tests\Fixtures\Payments\RecordingGateway;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Contracts\PaymentGateway;
+use EQ\Laravel\Ecommerce\Payments\Card;
+use EQ\Laravel\Ecommerce\Payments\Gateways\FakeGateway;
+use EQ\Laravel\Ecommerce\Payments\Gateways\N1coGateway;
+use EQ\Laravel\Ecommerce\Tests\Fixtures\Payments\RecordingGateway;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 

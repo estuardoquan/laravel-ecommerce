@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Rules;
+namespace EQ\Laravel\Ecommerce\Rules;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 

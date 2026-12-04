@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Requests\Checkout;
+namespace EQ\Laravel\Ecommerce\Http\Requests\Checkout;
 
-use EQ\LaravelEcommerce\Payments\Card;
+use EQ\Laravel\Ecommerce\Payments\Card;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Validator;
 

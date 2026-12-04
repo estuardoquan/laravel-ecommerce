@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers\Settings;
+namespace EQ\Laravel\Ecommerce\Http\Controllers\Settings;
 
-use EQ\LaravelEcommerce\Http\Controllers\Controller;
-use EQ\LaravelEcommerce\Http\Requests\Settings\AddressStoreRequest;
-use EQ\LaravelEcommerce\Models\Address;
+use EQ\Laravel\Ecommerce\Http\Controllers\Controller;
+use EQ\Laravel\Ecommerce\Http\Requests\Settings\AddressStoreRequest;
+use EQ\Laravel\Ecommerce\Models\Address;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

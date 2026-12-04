@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Support;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Support;
 
-use EQ\LaravelEcommerce\Support\Money;
+use EQ\Laravel\Ecommerce\Support\Money;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

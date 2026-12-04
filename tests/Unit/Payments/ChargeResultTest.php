@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Payments;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Payments;
 
-use EQ\LaravelEcommerce\Payments\ChargeResult;
-use EQ\LaravelEcommerce\Payments\ChargeStatus;
+use EQ\Laravel\Ecommerce\Payments\ChargeResult;
+use EQ\Laravel\Ecommerce\Payments\ChargeStatus;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

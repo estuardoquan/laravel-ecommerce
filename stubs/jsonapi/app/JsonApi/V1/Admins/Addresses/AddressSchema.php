@@ -2,7 +2,7 @@
 
 namespace App\JsonApi\V1\Admins\Addresses;
 
-use EQ\LaravelEcommerce\Models\Address;
+use EQ\Laravel\Ecommerce\Models\Address;
 use LaravelJsonApi\Eloquent\Contracts\Paginator;
 use LaravelJsonApi\Eloquent\Fields\DateTime;
 use LaravelJsonApi\Eloquent\Fields\ID;

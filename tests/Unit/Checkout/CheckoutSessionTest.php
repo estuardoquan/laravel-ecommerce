@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Checkout;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Checkout;
 
-use EQ\LaravelEcommerce\Checkout\CheckoutSession;
-use EQ\LaravelEcommerce\Models\Order;
-use EQ\LaravelEcommerce\Payments\PaymentMethod;
+use EQ\Laravel\Ecommerce\Checkout\CheckoutSession;
+use EQ\Laravel\Ecommerce\Models\Order;
+use EQ\Laravel\Ecommerce\Payments\PaymentMethod;
 use Illuminate\Session\ArraySessionHandler;
 use Illuminate\Session\Store;
 use PHPUnit\Framework\Attributes\Test;

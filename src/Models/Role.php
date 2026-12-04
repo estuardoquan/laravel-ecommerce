@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
-use EQ\LaravelEcommerce\Database\Factories\RoleFactory;
-use EQ\LaravelEcommerce\Policies\RolePolicy;
+use EQ\Laravel\Ecommerce\Database\Factories\RoleFactory;
+use EQ\Laravel\Ecommerce\Policies\RolePolicy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

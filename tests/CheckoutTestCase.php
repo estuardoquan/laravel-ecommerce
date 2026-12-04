@@ -1,13 +1,13 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests;
+namespace EQ\Laravel\Ecommerce\Tests;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Address;
-use EQ\LaravelEcommerce\Models\Order;
-use EQ\LaravelEcommerce\Models\OrderDetail;
-use EQ\LaravelEcommerce\Models\Plu;
-use EQ\LaravelEcommerce\Models\Product;
+use EQ\Laravel\Ecommerce\Models\Address;
+use EQ\Laravel\Ecommerce\Models\Order;
+use EQ\Laravel\Ecommerce\Models\OrderDetail;
+use EQ\Laravel\Ecommerce\Models\Plu;
+use EQ\Laravel\Ecommerce\Models\Product;
 use Inertia\ServiceProvider as InertiaServiceProvider;
 
 /**

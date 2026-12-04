@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Commands;
+namespace EQ\Laravel\Ecommerce\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -47,7 +47,7 @@ class InitCommand extends Command
                 return self::FAILURE;
             }
         } else {
-            $this->configurePermissionModels('EQ\LaravelEcommerce\Models');
+            $this->configurePermissionModels('EQ\Laravel\Ecommerce\Models');
         }
 
         $this->components->info('Ecommerce initialized. Run npm install and npm run build for the checkout pages.');
@@ -101,19 +101,19 @@ class InitCommand extends Command
 
             copy($source, $target);
 
-            $this->replaceInFile('namespace EQ\LaravelEcommerce\Models;', 'namespace App\Models;', $target);
+            $this->replaceInFile('namespace EQ\Laravel\Ecommerce\Models;', 'namespace App\Models;', $target);
 
             $this->addHasUuids($target);
         }
 
         $this->configurePermissionModels('App\Models');
 
-        $this->replaceInFile('\EQ\LaravelEcommerce\Models\\', '\App\Models\\', config_path('ecommerce.php'));
+        $this->replaceInFile('\EQ\Laravel\Ecommerce\Models\\', '\App\Models\\', config_path('ecommerce.php'));
 
         foreach ($this->filesIn(app_path('JsonApi')) as $file) {
             $this->replaceInFile("ID::make('id'),", "ID::make('id')->uuid(),", $file);
-            $this->replaceInFile('use EQ\LaravelEcommerce\Models;', 'use App\Models;', $file);
-            $this->replaceInFile('EQ\LaravelEcommerce\Models\\', 'App\Models\\', $file);
+            $this->replaceInFile('use EQ\Laravel\Ecommerce\Models;', 'use App\Models;', $file);
+            $this->replaceInFile('EQ\Laravel\Ecommerce\Models\\', 'App\Models\\', $file);
         }
 
         return true;

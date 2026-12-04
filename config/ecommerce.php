@@ -2,16 +2,16 @@
 
 return [
     'models' => [
-        'address' => \EQ\LaravelEcommerce\Models\Address::class,
-        'category' => \EQ\LaravelEcommerce\Models\Category::class,
-        'department' => \EQ\LaravelEcommerce\Models\Department::class,
-        'order' => \EQ\LaravelEcommerce\Models\Order::class,
-        'order_detail' => \EQ\LaravelEcommerce\Models\OrderDetail::class,
-        'plu' => \EQ\LaravelEcommerce\Models\Plu::class,
-        'product' => \EQ\LaravelEcommerce\Models\Product::class,
-        'product_variant' => \EQ\LaravelEcommerce\Models\ProductVariant::class,
-        'provider' => \EQ\LaravelEcommerce\Models\Provider::class,
-        'subcategory' => \EQ\LaravelEcommerce\Models\Subcategory::class,
+        'address' => \EQ\Laravel\Ecommerce\Models\Address::class,
+        'category' => \EQ\Laravel\Ecommerce\Models\Category::class,
+        'department' => \EQ\Laravel\Ecommerce\Models\Department::class,
+        'order' => \EQ\Laravel\Ecommerce\Models\Order::class,
+        'order_detail' => \EQ\Laravel\Ecommerce\Models\OrderDetail::class,
+        'plu' => \EQ\Laravel\Ecommerce\Models\Plu::class,
+        'product' => \EQ\Laravel\Ecommerce\Models\Product::class,
+        'product_variant' => \EQ\Laravel\Ecommerce\Models\ProductVariant::class,
+        'provider' => \EQ\Laravel\Ecommerce\Models\Provider::class,
+        'subcategory' => \EQ\Laravel\Ecommerce\Models\Subcategory::class,
     ],
     'table_names' => [
 
@@ -96,12 +96,12 @@ return [
         'gateways' => [
 
             'fake' => [
-                'class' => \EQ\LaravelEcommerce\Payments\Gateways\FakeGateway::class,
+                'class' => \EQ\Laravel\Ecommerce\Payments\Gateways\FakeGateway::class,
                 'country_code' => null,
             ],
 
             'n1co' => [
-                'class' => \EQ\LaravelEcommerce\Payments\Gateways\N1coGateway::class,
+                'class' => \EQ\Laravel\Ecommerce\Payments\Gateways\N1coGateway::class,
                 'url' => env('N1CO_API_URL'),
                 'client_id' => env('N1CO_CLIENT_ID'),
                 'client_secret' => env('N1CO_CLIENT_SECRET'),

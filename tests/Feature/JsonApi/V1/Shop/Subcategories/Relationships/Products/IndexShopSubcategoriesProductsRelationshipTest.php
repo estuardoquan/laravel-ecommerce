@@ -1,11 +1,11 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Shop\Subcategories\Relationships\Products;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Category;
-use EQ\LaravelEcommerce\Models\Subcategory;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Category;
+use EQ\Laravel\Ecommerce\Models\Subcategory;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 

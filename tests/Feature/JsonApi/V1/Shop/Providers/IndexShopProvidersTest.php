@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Feature\JsonApi\V1\Shop\Providers;
+namespace EQ\Laravel\Ecommerce\Tests\Feature\JsonApi\V1\Shop\Providers;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Models\Provider;
-use EQ\LaravelEcommerce\Tests\TestCase;
+use EQ\Laravel\Ecommerce\Models\Provider;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;

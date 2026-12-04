@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Rules;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Rules;
 
-use EQ\LaravelEcommerce\Rules\Rule;
+use EQ\Laravel\Ecommerce\Rules\Rule;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

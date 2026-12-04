@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Database\Factories;
+namespace EQ\Laravel\Ecommerce\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 

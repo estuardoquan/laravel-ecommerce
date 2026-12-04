@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Proxies\Admin;
+namespace EQ\Laravel\Ecommerce\Proxies\Admin;
 
 use App\Models\File as FileModel;
 use LaravelJsonApi\Eloquent\Proxy;

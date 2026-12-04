@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Fixtures\Factories;
+namespace EQ\Laravel\Ecommerce\Tests\Fixtures\Factories;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;

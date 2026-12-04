@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
-use EQ\LaravelEcommerce\Contracts\Plu as PluContract;
-use EQ\LaravelEcommerce\Database\Factories\PluFactory;
-use EQ\LaravelEcommerce\Policies\PluPolicy;
+use EQ\Laravel\Ecommerce\Contracts\Plu as PluContract;
+use EQ\Laravel\Ecommerce\Database\Factories\PluFactory;
+use EQ\Laravel\Ecommerce\Policies\PluPolicy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;

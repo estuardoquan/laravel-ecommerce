@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Traits;
+namespace EQ\Laravel\Ecommerce\Traits;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 

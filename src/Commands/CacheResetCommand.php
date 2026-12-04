@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Commands;
+namespace EQ\Laravel\Ecommerce\Commands;
 
-use EQ\LaravelEcommerce\EcommerceRegistrar;
+use EQ\Laravel\Ecommerce\EcommerceRegistrar;
 use Illuminate\Console\Command;
 
 class CacheResetCommand extends Command

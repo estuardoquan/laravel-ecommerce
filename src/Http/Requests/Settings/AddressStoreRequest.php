@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Requests\Settings;
+namespace EQ\Laravel\Ecommerce\Http\Requests\Settings;
 
 use Illuminate\Foundation\Http\FormRequest;
 

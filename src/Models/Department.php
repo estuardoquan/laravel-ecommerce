@@ -1,9 +1,9 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Models;
+namespace EQ\Laravel\Ecommerce\Models;
 
-use EQ\LaravelEcommerce\Database\Factories\DepartmentFactory;
-use EQ\LaravelEcommerce\Policies\DepartmentPolicy;
+use EQ\Laravel\Ecommerce\Database\Factories\DepartmentFactory;
+use EQ\Laravel\Ecommerce\Policies\DepartmentPolicy;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

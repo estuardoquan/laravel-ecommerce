@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Payments;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Payments;
 
-use EQ\LaravelEcommerce\Payments\PaymentException;
+use EQ\Laravel\Ecommerce\Payments\PaymentException;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;

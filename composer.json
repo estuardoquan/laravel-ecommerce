@@ -12,13 +12,13 @@
     },
     "autoload": {
         "psr-4": {
-            "EQ\\LaravelEcommerce\\": "src/",
-            "EQ\\LaravelEcommerce\\Database\\Factories\\": "database/factories/"
+            "EQ\\Laravel\\Ecommerce\\": "src/",
+            "EQ\\Laravel\\Ecommerce\\Database\\Factories\\": "database/factories/"
         }
     },
 	"autoload-dev": {
 		"psr-4": {
-			"EQ\\LaravelEcommerce\\Tests\\": "tests/",
+			"EQ\\Laravel\\Ecommerce\\Tests\\": "tests/",
 			"App\\JsonApi\\": "stubs/jsonapi/app/JsonApi/",
 			"App\\Http\\Controllers\\": ["stubs/jsonapi/app/Http/Controllers/", "tests/Fixtures/App/Http/Controllers/"],
 			"App\\Models\\": "tests/Fixtures/App/Models/"
@@ -27,7 +27,7 @@
 	"extra": {
 		"laravel": {
 			"providers": [
-				"EQ\\LaravelEcommerce\\EcommerceServiceProvider"
+				"EQ\\Laravel\\Ecommerce\\EcommerceServiceProvider"
 			],
 			"aliases": {}
 		}

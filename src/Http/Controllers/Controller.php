@@ -1,6 +1,6 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Http\Controllers;
+namespace EQ\Laravel\Ecommerce\Http\Controllers;
 
 abstract class Controller
 {

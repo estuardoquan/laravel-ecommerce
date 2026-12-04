@@ -1,10 +1,10 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Tests\Unit\Checkout;
+namespace EQ\Laravel\Ecommerce\Tests\Unit\Checkout;
 
 use App\Models\User;
-use EQ\LaravelEcommerce\Checkout\CheckoutPresenter;
-use EQ\LaravelEcommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Checkout\CheckoutPresenter;
+use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class CheckoutPresenterTest extends CheckoutTestCase

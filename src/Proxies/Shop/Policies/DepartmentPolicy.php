@@ -1,8 +1,8 @@
 <?php
 
-namespace EQ\LaravelEcommerce\Proxies\Shop\Policies;
+namespace EQ\Laravel\Ecommerce\Proxies\Shop\Policies;
 
-use EQ\LaravelEcommerce\Proxies\Shop\Department;
+use EQ\Laravel\Ecommerce\Proxies\Shop\Department;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
