@@ -3,11 +3,14 @@
 namespace EQ\Laravel\Ecommerce\Tests\Unit\Models;
 
 use App\Models\User;
-use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Tests\Concerns\CreatesOrders;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
-class OrderDetailTest extends CheckoutTestCase
+class OrderDetailTest extends TestCase
 {
+    use CreatesOrders;
+
     #[Test]
     public function units_are_quantity_times_product_multiplier(): void
     {

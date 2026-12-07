@@ -1,13 +1,13 @@
 # laravel-ecommerce
 
-Laravel package `EQ\Laravel\Ecommerce` (Composer `estuardoquan/laravel-ecommerce`): ecommerce domain models, roles and permissions, JSON:API servers (stubs), checkout with payment gateways, products cache; commands `ecommerce:init`, `ecommerce:cache-reset`.
+Laravel package `EQ\Laravel\Ecommerce` (Composer `estuardoquan/laravel-ecommerce`): ecommerce domain models, roles and permissions, JSON:API servers (stubs), products cache; commands `ecommerce:init`, `ecommerce:cache-reset`.
 
 ## Context
 
 - An earlier Laravel ecommerce application (VueJS PWA, Laravel API, Passport OAuth with PKCE, checkout) is being split into reusable Laravel packages. Symfony equivalents of the same packages are planned.
 - V1 reference: [`estuardoquan/projects`](https://github.com/estuardoquan/projects) at `11dc34d`. V1 paths are relative to `ecomm/api.bak/` unless prefixed.
 - Authentication, OAuth and settings: [`estuardoquan/laravel-auth`](https://github.com/estuardoquan/laravel-auth). Addresses: [`estuardoquan/laravel-geolocation`](https://github.com/estuardoquan/laravel-geolocation) (Pending b).
-- Checkout files and tests: [`docs/checkout.md`](docs/checkout.md).
+- Checkout: package `estuardoquan/laravel-ecommerce-checkout` (`EQ\Laravel\Ecommerce\Checkout`), which requires this package.
 
 ## Dependencies
 
@@ -23,14 +23,12 @@ Laravel package `EQ\Laravel\Ecommerce` (Composer `estuardoquan/laravel-ecommerce
 | [`laravel-json-api/testing`](https://github.com/laravel-json-api/testing) | `^3.3` | `v3.3.0` |
 | [`spatie/laravel-permission`](https://github.com/spatie/laravel-permission) | `^8.5` | `8.5.2` |
 | [`laravel/passport`](https://github.com/laravel/passport) | `^13.7` | `v13.12.0` |
-| [`inertiajs/inertia-laravel`](https://github.com/inertiajs/inertia-laravel) | `^3.1` | `v3.8.0` |
+| [`inertiajs/inertia-laravel`](https://github.com/inertiajs/inertia-laravel) | `^3.1` (Known issues 17) | `v3.8.0` |
 | [`laravel/octane`](https://github.com/laravel/octane) | `^2.17` | `v2.26.0` |
 
 `phpunit/phpunit` locked `13.4.8`. Provider `EQ\Laravel\Ecommerce\EcommerceServiceProvider` declared in `extra.laravel.providers`.
 
 ## Installation
-
-Runs after `laravel-auth:install vue --typescript` ([`estuardoquan/laravel-auth`](https://github.com/estuardoquan/laravel-auth)), which writes Inertia, `components.json` and `Components/ui` used by the checkout pages.
 
 ```bash
 php artisan ecommerce:init --uuid
@@ -43,16 +41,13 @@ Steps (`src/Commands/InitCommand.php`):
 1. `composer require` of `spatie/laravel-permission:^8.5` and `laravel-json-api/laravel:^5.3`, for each one not in `composer.json` `require` or `require-dev`.
 2. `vendor:publish` of the tags `ecommerce-config`, `ecommerce-migrations`, `permission-config`, `permission-migrations`, each in a separate `artisan` process.
 3. Copy of `stubs/jsonapi/` to the application (existing files skipped); `require __DIR__.'/jsonapi.php';` appended to `routes/api.php`.
-4. Copy of `stubs/checkout/` to the application (existing files skipped); `require __DIR__.'/checkout.php';` appended to `routes/web.php`; `@googlemaps/js-api-loader` `^2.1.3`, `@types/google.maps` `^3.67.0`, `vue3-google-map` `^0.27.2` added to `package.json` `devDependencies`; warning when `components.json` is absent.
-5. Without `--uuid`: `config/permission.php` models → `EQ\Laravel\Ecommerce\Models\Permission`, `EQ\Laravel\Ecommerce\Models\Role`.
-6. With `--uuid`:
+4. Without `--uuid`: `config/permission.php` models → `EQ\Laravel\Ecommerce\Models\Permission`, `EQ\Laravel\Ecommerce\Models\Role`.
+5. With `--uuid`:
    1. Published ecommerce migrations: `$table->id();` → `$table->uuid('id')->primary();`, `$table->unsignedBigInteger(` → `$table->uuid(`.
    2. Published permission migration: permission and role ids, pivot keys and `model_morph_key` → UUID.
    3. `src/Models/*.php` copied to `app/Models` (namespace `App\Models`, `HasUuids` added; existing files skipped).
    4. `config/permission.php` and `config/ecommerce.php` → `App\Models`.
    5. `app/JsonApi`: `ID::make('id')` → `ID::make('id')->uuid()`; model namespace → `App\Models`.
-
-`npm install` and `npm run build` are not run by the command.
 
 ## Configuration
 
@@ -60,10 +55,7 @@ Steps (`src/Commands/InitCommand.php`):
 
 - `models`: `address`, `category`, `department`, `order`, `order_detail`, `plu`, `product`, `product_variant`, `provider`, `subcategory`.
 - `cache`: `expiration_time` 24 hours, `key` `eq.ecommerce.cache`, `store` `default`; read by `EcommerceRegistrar`.
-- `checkout`: `gateway` (`ECOMMERCE_PAYMENT_GATEWAY`, default `fake`), `currency` (`ECOMMERCE_CURRENCY`, default `GTQ`), `return_url` (`ECOMMERCE_CHECKOUT_RETURN_URL`); `gateways.fake` (`class`, `country_code`), `gateways.n1co` (`class`, `N1CO_API_URL`, `N1CO_CLIENT_ID`, `N1CO_CLIENT_SECRET`, `timeout` 30).
 - `table_names`, `column_names`, `events_enabled`: not read (Known issues 11).
-
-Front end (checkout stubs): `VITE_GOOGLE_API_KEY`, `VITE_GOOGLE_MAP_ID`.
 
 ## Contents
 
@@ -71,13 +63,13 @@ Front end (checkout stubs): `VITE_GOOGLE_API_KEY`, `VITE_GOOGLE_MAP_ID`.
 
 `src/EcommerceServiceProvider.php`:
 
-- `register()`: merges `config/ecommerce.php`; singleton `EcommerceRegistrar`; binds `Contracts\PaymentGateway` to `ecommerce.checkout.gateways.{gateway}.class` (`InvalidArgumentException` when not configured).
-- `boot()`: publish tags `ecommerce-config` and `ecommerce-migrations` (order: `addresses`, `providers`, `departments`, `products`, `files`, `orders`, `order_details`); commands `ecommerce:init`, `ecommerce:cache-reset`; binds `Contracts\Plu`, `Contracts\Product`, `Contracts\ProductVariant` to `config('ecommerce.models.*')`; views from `resources/views` under the namespace `ecommerce`; `dontFlash(['card_number', 'cvv'])` on the exception handler; `registerOctaneListener()` commented out (Known issues 13).
+- `register()`: merges `config/ecommerce.php`; singleton `EcommerceRegistrar`.
+- `boot()`: publish tags `ecommerce-config` and `ecommerce-migrations` (order: `addresses`, `providers`, `departments`, `products`, `files`, `orders`, `order_details`); commands `ecommerce:init`, `ecommerce:cache-reset`; binds `Contracts\Plu`, `Contracts\Product`, `Contracts\ProductVariant` to `config('ecommerce.models.*')`; `registerOctaneListener()` commented out (Known issues 13).
 
 ### Models, traits and contracts
 
 - Models `src/Models/`: `Address`, `Category`, `Department`, `Order`, `OrderDetail`, `Permission` (extends Spatie `Permission`), `Plu`, `Product`, `ProductVariant`, `Provider`, `Role` (extends Spatie `Role`), `Subcategory`. Relations resolve classes through `config('ecommerce.models.*')`.
-- Contracts `src/Contracts/`: `Plu`, `Product`, `ProductVariant`, implemented by the models of the same name; `PaymentGateway`.
+- Contracts `src/Contracts/`: `Plu`, `Product`, `ProductVariant`, implemented by the models of the same name.
 - `#[UsePolicy]` on `Category`, `Department`, `Order`, `OrderDetail`, `Plu`, `Product`, `ProductVariant`, `Role`, with the policy of the same name in `src/Policies/`.
 - Traits `src/Traits/`: `HasAddreses` (`addresses()`, `morphToMany` through `model_has_addresses`; used by `Order`), `HasPlu` (`plus()`, `morphToMany` through `model_has_plus`), `MorphAddresses` (`addresses()`, `morphMany`).
 - Observers `src/Observers/`: `Department`, `OrderDetail`, `Order`, `Product`, `ProductVariant`.
@@ -115,21 +107,6 @@ Front end (checkout stubs): `VITE_GOOGLE_API_KEY`, `VITE_GOOGLE_MAP_ID`.
 - Admin policies `src/Policies/` (9): `Account`, `Category`, `Department`, `Order`, `OrderDetail`, `Plu`, `Product`, `ProductVariant`, `Role`; models through `#[UsePolicy]`, proxies through Gate policy discovery (Known issues 7, 8).
 - Shop policies `src/JsonApi/Proxies/Shop/Policies/` (9): `Account`, `Category`, `Department`, `File`, `Order`, `OrderDetail`, `Product`, `Provider`, `Subcategory`; Gate policy discovery (`{namespace}\Policies\{class}Policy`).
 
-### Checkout
-
-File-by-file purpose and tests: [`docs/checkout.md`](docs/checkout.md).
-
-- Controllers `src/Http/Controllers/Checkout/`: `CheckoutController` (`show`, `approve`), `AddressController` (`store`, `update`), `PaymentMethodController` (`update`), `FakeAuthenticationController`; concern `Concerns/ValidatesOrderState.php`; base `src/Http/Controllers/Controller.php`.
-- Requests `src/Http/Requests/Checkout/`: `ApproveRequest`, `CheckoutRequest`, `SelectAddressRequest`, `StoreAddressRequest`, `UpdatePaymentMethodRequest`.
-- State: `src/Checkout/CheckoutSession.php`, `src/Checkout/CheckoutPresenter.php`.
-- Payments `src/Payments/`: `Card`, `PaymentMethod`, `Charge`, `ChargeResult`, `ChargeStatus`, `PaymentException`; gateways:
-  - `FakeGateway`: Luhn check; numbers ending in `0002` declined, ending in `3220` 3-D Secure challenge at `checkout.fake-authentication` (view `resources/views/checkout/fake-authentication.blade.php`); throws when `APP_ENV` is `production`.
-  - `N1coGateway`: `POST /token`, `/paymentmethods`, `/charges`. Tested with `Http::fake()` only (`tests/Unit/Payments/Gateways/N1coGatewayTest.php`); not run against the n1co API.
-- `Order`: `HasAddreses`.
-- Stubs `stubs/checkout/`, copied by `ecommerce:init`:
-  - `routes/checkout.php`, middleware `auth`, prefix `checkout/{order}`: `checkout.show`, `checkout.address.store`, `checkout.address.update`, `checkout.payment.update` (`throttle:10,1`), `checkout.approve` (`throttle:10,1`), `checkout.fake-authentication` (gateway `fake` only).
-  - `resources/js/`: page `Pages/Checkout/Show.vue`; `Components/Checkout/`, `Components/Addresses/`; shadcn-vue `Components/ui/select`, `stepper`, `spinner`; `composables/useGoogleMaps.ts`, `lib/checkout.ts`, `types/checkout.ts`.
-
 ## Decisions
 
 - Roles and permissions belong to this package. [`spatie/laravel-permission`](https://github.com/spatie/laravel-permission) has no UUID option; `ecommerce:init --uuid` edits the published permission migration.
@@ -140,9 +117,7 @@ File-by-file purpose and tests: [`docs/checkout.md`](docs/checkout.md).
 - JSON:API proxies live in `src/JsonApi/Proxies/Admin` and `src/JsonApi/Proxies/Shop`. Shop policies live in `src/JsonApi/Proxies/Shop/Policies`, resolved by Gate policy discovery. Admin policies live in `src/Policies`.
 - The admin `users` schema is a `ProxySchema` with model `EQ\Laravel\Ecommerce\JsonApi\Proxies\Admin\Account`; its policy is `EQ\Laravel\Ecommerce\Policies\AccountPolicy`, resolved by Gate policy discovery. Set aside: `EQ\Laravel\Ecommerce\Policies\UserPolicy` for `App\Models\User` (Gate policy discovery for `App\Models\User` looks for `App\Policies\UserPolicy` and `App\Models\Policies\UserPolicy`).
 - `File` model, `HasFiles` and uploads: set aside; to come from [`spatie/laravel-medialibrary`](https://github.com/spatie/laravel-medialibrary) (Pending a). Tests that read `files` are to be written against it, not converted from V1 `File` and `HasFiles`.
-- Checkout lives in this package; its controllers are package classes, its pages and routes ship as stubs in `stubs/checkout/` copied by `ecommerce:init`; `routes/checkout.php` is required at the end of `routes/web.php`.
-- Install order: `laravel-auth:install vue --typescript` runs before `ecommerce:init`. Set aside: install in either order.
-- Payment gateway: `fake` by default (`ECOMMERCE_PAYMENT_GATEWAY`); `n1co` kept (V1 credentials not valid as of 2026-12-01).
+- Checkout: package `estuardoquan/laravel-ecommerce-checkout` (namespace `EQ\Laravel\Ecommerce\Checkout`). Order payment state (`orders.status`, `payment_reference`, `paid_at`, `OrderStatus`, `Order::isPaid()`) and order totals (`Support\Money`, `Order::totalInCents()`, `Order::total()`, `OrderDetail::unitPriceInCents()`, `OrderDetail::totalInCents()`) stay in this package.
 - Authentication, OAuth and settings controllers and requests: not in this package; [`estuardoquan/laravel-auth`](https://github.com/estuardoquan/laravel-auth).
 - Package tests use [`orchestra/testbench`](https://github.com/orchestral/testbench) and [`laravel-json-api/testing`](https://github.com/laravel-json-api/testing) assertions, one file per action, converted from V1 `tests/Feature/JsonApi/V1`. V1 test defects are copied unchanged (Known issues 16).
 - `require-dev` pins `laravel/framework` `13.43.*` (Known issues 1).
@@ -153,12 +128,12 @@ File-by-file purpose and tests: [`docs/checkout.md`](docs/checkout.md).
 - `getPackageProviders()`: Passport, Permission, JSON:API `encoder-neomerx`, `spec`, `validation`, `laravel`, `EcommerceServiceProvider`. Testbench does not auto-discover the dependencies' providers.
 - `defineDatabaseMigrations()`: `loadMigrationsFrom(default_migration_path())` and `tests/database/migrations/` (wrappers requiring the permission stub and the package migrations in order).
 - `defineRoutes()`: `stubs/jsonapi/routes/jsonapi.php` under prefix `api`, middleware `api`.
-- `tests/CheckoutTestCase.php`: `login` route stand-in, Inertia, root view.
+- `tests/Concerns/CreatesOrders.php`: `orderFor()` (order with lines of quantity, product multiplier and PLU prices), `addressFor()`.
 - `phpunit.xml`: suites `Unit`, `Feature`; `DB_CONNECTION=testing` (SQLite in memory); `DB_FOREIGN_KEYS=true` (Testbench default: foreign keys off).
-- Fixtures `tests/Fixtures/`: `App/Models/User.php` (`HasApiTokens`, `HasFactory`, `HasRoles`, `MorphAddresses`, `Notifiable`; `OAuthenticatable`; `orders()`, `is_admin()`), `Factories/UserFactory.php`, `App/Http/Controllers/Controller.php`, `Commands/`, `Payments/`, `resources/views/`.
+- Fixtures `tests/Fixtures/`: `App/Models/User.php` (`HasApiTokens`, `HasFactory`, `HasRoles`, `MorphAddresses`, `Notifiable`; `OAuthenticatable`; `orders()`, `is_admin()`), `Factories/UserFactory.php`, `App/Http/Controllers/Controller.php`.
 - `composer.json` `autoload-dev`: `App\JsonApi\` → `stubs/jsonapi/app/JsonApi/`, `App\Http\Controllers\` → `stubs/jsonapi/app/Http/Controllers/` and the fixture, `App\Models\` → the fixture.
 - JSON:API feature tests: `tests/Feature/JsonApi/V1/{Admins,Shop}/…`, one file per action. Request documents: resource identifier ids as `(string) $model->getRouteKey()`; relationships as relationship objects, to-one `['data' => ['type' => …, 'id' => …]]`, to-many `['data' => [['type' => …, 'id' => …], …]]`; `attributes` omitted when empty. V1 equivalent: `tests/Traits/HasJsonApiData.php`.
-- Checkout tests: `tests/Unit/{Support,Payments,Checkout,Models,Observers,Policies,Database}/`, `tests/Feature/Checkout/`, `tests/Feature/Commands/InitCommandInstallCheckoutTest.php`.
+- Unit tests: `tests/Unit/{Database,Models,Observers,Policies,Rules,Support}/`.
 
 Run, from the package checkout:
 
@@ -172,7 +147,7 @@ vendor/bin/phpunit
 
 *The second command runs inside the container.*
 
-Last recorded run: `e85f1ba`, 2026-12-04 (PHP `8.3.6`, PHPUnit `12.5.47`, `laravel/framework` `13.43.0`): 595 tests, 2792 assertions, 571 passing, 23 failures, 1 error (Pending e). Not run at `631b29e`.
+Last recorded run: `e85f1ba`, 2026-12-04 (PHP `8.3.6`, PHPUnit `12.5.47`, `laravel/framework` `13.43.0`): 595 tests, 2792 assertions, 571 passing, 23 failures, 1 error (Pending e); counts include the checkout tests moved to `estuardoquan/laravel-ecommerce-checkout`. Not run since.
 
 ## Pending
 
@@ -251,7 +226,6 @@ Correspondence at `631b29e`:
 - `addresses` (`create_addresses_table.php`): owner `model_id`, `model_type` and their index, `latitude`, `longitude`, `zip_code`; no `map_id`. Shared columns: `city`, `country`, `line_1`, `line_2`, `state`, timestamps.
 - `model_has_addresses`: same layout; fixed names `address_id`, `model_id`.
 - `HasAddreses` (`morphToMany`; `Order`) and `HasAddresses`. `MorphAddresses` (`morphMany`; test fixture `User`): no counterpart.
-- `stubs/checkout/resources/js/` keeps its own `Components/Addresses/`, `Components/ui/spinner/`, `composables/useGoogleMaps.ts`.
 
 ### c. Application user model
 
@@ -291,9 +265,10 @@ To be written against [`spatie/laravel-medialibrary`](https://github.com/spatie/
 12. **Products cache.** `EcommerceRegistrar::getProducts()` is not called in `src` or `stubs`; the cache is read only through `ecommerce:cache-reset`.
 13. **Octane.** `registerOctaneListener()` in `src/EcommerceServiceProvider.php` is commented out; its imports `Illuminate\Contracts\Events\Dispatcher` and `Laravel\Octane\Contracts\OperationTerminated` are used only in the commented code. `laravel/octane` is in `require-dev`.
 14. **`src/helpers.php`** contains only `<?php`; not listed in `composer.json` `autoload`.
-15. **Checkout** ([`docs/checkout.md`](docs/checkout.md), Known issues): stock reduced at order detail creation; PLU prices read at payment; card number and CVV pass through the application; `checkout/{order}` uses the web session while orders are created with `auth:api`.
+15. **Stock.** `OrderDetailObserver::creating()` reduces PLU stock by `units()` when the order detail is created through JSON:API, not at payment; it is not restored for orders that are never paid. `StoreShopOrderDetailsTest` asserts the reduction at creation.
 16. **V1 test defects, copied unchanged** (paths relative to `tests/Feature/JsonApi/V1/`):
     1. `Admins/Categories/UpdateCategoriesTest.php` `admin_user_can_not_update_categories_products` and `Admins/Departments/UpdateDepartmentsTest.php` `admin_user_can_not_update_departments_products` assert `products.department_id`; `products` has `category_id`, no `department_id`.
     2. `Admins/Plus/Relationships/OrderDetails/ShowPlusOrderDetailsTest.php` requests the related route `v1.admins.plus.order-details`, not `v1.admins.plus.order-details.show`.
     3. `Admins/ProductVariants/UpdateProductVariantTest.php` `admin_user_can_update_product_variants_product` asserts `assertDatabaseMissing` of the new `product_id`.
     4. `Admins/Roles/StoreShopRoleTest.php`: `Shop` in the class name, under `Admins`.
+17. **`inertiajs/inertia-laravel`** in `require-dev` is not used in `src`, `stubs` or `tests`; `composer.lock` locks it (`v3.8.0`).

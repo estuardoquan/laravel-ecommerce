@@ -5,12 +5,15 @@ namespace EQ\Laravel\Ecommerce\Tests\Unit\Models;
 use App\Models\User;
 use EQ\Laravel\Ecommerce\Enums\OrderStatus;
 use EQ\Laravel\Ecommerce\Models\Order;
-use EQ\Laravel\Ecommerce\Tests\CheckoutTestCase;
+use EQ\Laravel\Ecommerce\Tests\Concerns\CreatesOrders;
+use EQ\Laravel\Ecommerce\Tests\TestCase;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use PHPUnit\Framework\Attributes\Test;
 
-class OrderTest extends CheckoutTestCase
+class OrderTest extends TestCase
 {
+    use CreatesOrders;
+
     #[Test]
     public function new_orders_are_pending(): void
     {

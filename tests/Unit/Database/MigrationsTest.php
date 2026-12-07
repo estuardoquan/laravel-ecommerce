@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\Test;
 class MigrationsTest extends TestCase
 {
     #[Test]
-    public function orders_table_has_checkout_columns(): void
+    public function orders_table_has_payment_columns(): void
     {
         $this->assertTrue(Schema::hasColumns('orders', ['status', 'payment_reference', 'paid_at', 'payment_method']));
     }
